@@ -1,0 +1,24 @@
+
+## 2. `.gitignore`
+
+```gitignore
+# ==========================================
+# PERTEMUAN 15 | IMPLEMENTASI PROYEK
+# ==========================================
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+
+# Hasil sementara
+.coverage
+htmlcov/
