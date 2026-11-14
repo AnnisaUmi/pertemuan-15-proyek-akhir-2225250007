@@ -69,8 +69,14 @@ Aturan:
 
 ### 2.3 Ikon dan ilustrasi
 
-- Ikon garis sederhana (Lucide atau sejenis), satu gaya.
-- Ilustrasi 2D hanya objek matematis: koin, dadu, spinner, tabel, diagram batang.
+- Ikon garis sederhana, satu gaya, SVG lokal (`src/ui/components/Icon.svelte`). Ikon selalu menemani teks, tidak menggantikannya, dan `aria-hidden`.
+- Ilustrasi objek matematis: koin, dadu, spinner, tabel, diagram batang.
+- **Ilustrasi karakter siswa** (permintaan pemilik produk, 14 Nov 2026): karakter **orisinal** bergaya chibi idol K-pop (rambut pastel, poni curtain/side-swept, hoodie), palet rose quartz + serenity. **Bukan** gambar member grup mana pun: tanpa wajah, nama, logo, atau atribut grup (sejalan dengan ronde 4 no. 1). Disimpan sebagai SVG lokal di `src/ui/illustrations/`.
+- Aturan agar ilustrasi tidak menambah extraneous load (EL03, DS03, mengubah P4):
+  - Hanya di **beranda, layar pembuka, panggung simulasi, dan layar "Pelajaran selesai"**. Tidak di tengah teks materi atau soal.
+  - Statis: tanpa animasi berulang. Tidak menutupi teks, koin/dadu, atau tombol (diletakkan di pojok/belakang).
+  - Setiap karakter memegang benda matematika (dadu, koin, catatan tally) atau tampil bersama papan P(3) = 1/6.
+  - Teks di atas ilustrasi memakai `--text` agar kontras ≥ 4,5:1 di tema terang dan gelap.
 - 3D: lihat §6.
 
 ## 3. Pedoman Penulisan (Microcopy)
@@ -271,7 +277,7 @@ Jawaban akhir **tidak pernah** ditampilkan otomatis. Setelah 3 petunjuk dan 2 ka
 ### 6.2 Spesifikasi scene
 
 **CoinScene**
-- Koin silinder pipih. Satu sisi bergambar Garuda sederhana (gaya garis, bukan foto), sisi lain angka "500". Label teks besar "G"/"A" muncul setelah mendarat.
+- Koin silinder pipih. Sisi gambar memakai bunga sederhana + tulisan "GAMBAR" (bukan lambang mata uang asli), sisi angka "500" + "ANGKA". Label hasil tampil di pojok kiri atas panggung.
 - Animasi 0,8–1,0 detik: naik → berputar → mendarat → label hasil.
 - Kamera tetap, sedikit dari atas (30°). Latar polos `--bg`.
 

@@ -1,0 +1,109 @@
+/* Design tokens (design.md §2.1, interview ronde 2 & 4: soft color pink-biru).
+   Kontras teks ≥ 4,5:1 sudah dihitung di design.md. */
+:root {
+  --bg: #fbf4f6;
+  --surface: #ffffff;
+  --surface-alt: #eef2fa;
+  --rose: #f7cac9;
+  --serenity: #92a8d1;
+  --text: #2b2d42;
+  --text-muted: #5a5d74;
+  --primary: #4a62a6;
+  --on-primary: #ffffff;
+  --empiris: #2a7a73;
+  --teoretis: #6a55b0;
+  --benar: #2e7a47;
+  --periksa: #9e5410;
+  --tanda-diketahui: #fff0c7;
+  --tanda-ditanya: #dce4f4;
+  --border: #e4dde3;
+  --shadow: 0 1px 3px rgba(43, 45, 66, 0.08), 0 4px 14px rgba(43, 45, 66, 0.05);
+  --radius: 16px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1d1c25;
+  --surface: #272633;
+  --surface-alt: #232634;
+  --rose: #7a4f5c;
+  --serenity: #4a5a80;
+  --text: #eeebf3;
+  --text-muted: #b5b1c6;
+  --primary: #a9bce6;
+  --on-primary: #1d1c25;
+  --empiris: #6fcfc4;
+  --teoretis: #bca9f2;
+  --benar: #82d49c;
+  --periksa: #f2b46c;
+  --tanda-diketahui: #5a4b00;
+  --tanda-ditanya: #2e3f66;
+  --border: #3a3948;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', system-ui, Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--serenity);
+  outline-offset: 2px;
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn.primary { background: var(--primary); color: var(--on-primary); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn.block { width: 100%; }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.tag.empiris { background: color-mix(in srgb, var(--empiris) 14%, transparent); color: var(--empiris); }
+.tag.teoretis { background: color-mix(in srgb, var(--teoretis) 14%, transparent); color: var(--teoretis); }
+.tag.keduanya { background: var(--surface-alt); color: var(--text-muted); }
+
+.muted { color: var(--text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

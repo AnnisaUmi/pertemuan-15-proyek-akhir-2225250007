@@ -53,18 +53,41 @@ Wawancara dengan siswa kelas IX (informan S01) menunjukkan bahwa siswa:
 
 Capacitor (Android) · Vite · TypeScript · Svelte · three.js · Dexie (IndexedDB) · Vitest · Playwright
 
-## Menjalankan (setelah kode dibuat)
+## Menjalankan
 
-Prasyarat: Node.js LTS, Android Studio (SDK Android), ponsel Android dengan USB debugging.
+Prasyarat: **Node.js LTS** (sudah diuji dengan Node 26). Untuk membuat APK: Android Studio (SDK Android) dan JDK, belum terpasang di komputer pengembang saat versi ini dibuat.
 
 ```bash
 npm install
-npm run dev              # coba di browser: http://localhost:5173
-npm run test             # tes unit
-npm run build
-npx cap sync android
+npm run dev              # buka di browser: http://localhost:5173 (gunakan mode ponsel di DevTools)
+npm run test             # tes unit + validasi konten (Vitest)
+npm run lint             # pemeriksaan tipe TypeScript/Svelte
+npm run test:e2e         # build + tes alur aplikasi di Chrome (Playwright, layar seukuran ponsel)
+npm run build            # hasil di dist/ (± 0,9 MB)
+```
+
+Membuat APK (setelah Android Studio terpasang):
+
+```bash
+npm install --save-exact @capacitor/core @capacitor/cli @capacitor/android
+npx cap add android
+npm run build && npx cap sync android
 npx cap open android     # Build > Build APK di Android Studio
 ```
+
+### Status implementasi (v0.3, 14 Nov 2026)
+
+| Sudah berfungsi | Belum (tahap berikutnya) |
+|-----------------|--------------------------|
+| Beranda/Peta Belajar dengan progres dan skor per modul | Kode siswa, multi-profil (FR-32) |
+| Modul 1 Empiris, Modul 2 Teoretis, Modul 3 Empiris atau Teoretis? (Pengertian → Contoh → Cara → Latihan) | Modul 0, 4 (termasuk kantong bola, FR-41), 5 |
+| Rumus muncul satu per satu, langkah "Cara" bertahap, Kartu Pembeda | Kode buka guru (FR-34) |
+| Simulasi koin dan dadu 3D (three.js) atau 2D, 1×/10×/100×/1000×, prediksi | Pretest/posttest, kuesioner beban kognitif, skala Paas |
+| Tabel hasil otomatis + grafik konvergensi + peluang teoretis | Kirim hasil ke guru, cadangan otomatis (FR-37–39) |
+| Latihan: kotak pecahan bertingkat, desimal/persen, umpan balik miskonsepsi, cek kewajaran, petunjuk 3 tingkat, pembahasan, skor | Ruang sampel dua dadu 6 × 6 (FR-18), Jelaskan ke Teman (FR-25) |
+| Rapor latihan, tema, 3D/2D, suara/getar, hapus progres; data tersimpan offline (IndexedDB) | Build APK Android |
+
+> **Soal latihan saat ini adalah soal contoh sementara** (`content/items/latihan-sementara.json`, bertanda "sementara" di layar) agar fitur dapat diuji. Sesuai interview ronde 5 no. 6, soal ini diganti soal dari pemilik produk.
 
 ## Struktur Rencana
 

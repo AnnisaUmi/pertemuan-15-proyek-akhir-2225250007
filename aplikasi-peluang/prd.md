@@ -341,6 +341,12 @@ Jawaban pemilik produk dicatat apa adanya.
 
 Agar posttest tidak dikerjakan sebelum materi selesai, posttest terkunci dengan kode guru tersendiri (memakai `UnlockService`).
 
+### 11.6b Permintaan tampilan (14 Nov 2026)
+
+| Permintaan pemilik produk | Penerapan |
+|---------------------------|-----------|
+| Ilustrasi edukatif kartun pastel: pada simulasi, siswa belajar di beranda, ikon di menu dan tombol, "dengan gaya grup K-pop Seventeen", SVG lokal | Karakter siswa **orisinal** bergaya idol K-pop (bukan member asli, tanpa nama/logo/atribut grup) dan ikon SVG lokal. Ilustrasi dibatasi di beranda, layar pembuka, panggung simulasi, dan layar selesai agar tidak menambah extraneous load (design.md §2.3). |
+
 ### 11.7 Masih terbuka
 
 1. Dokumen soal pilihan ganda pretest/posttest dari pemilik produk (ronde 5 no. 4).

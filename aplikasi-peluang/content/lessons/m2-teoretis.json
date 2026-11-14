@@ -1,0 +1,69 @@
+{
+  "id": "m2-l1",
+  "moduleId": "m2",
+  "order": 2,
+  "title": "Peluang Teoretis",
+  "kind": "teoretis",
+  "summary": "Peluang dari semua kemungkinan",
+  "segments": [
+    {
+      "id": "s1",
+      "phase": "pengertian",
+      "title": "Apa itu peluang teoretis?",
+      "body": "Peluang teoretis dihitung dari **semua kemungkinan hasil**, tanpa melakukan percobaan."
+    },
+    {
+      "id": "s2",
+      "phase": "pengertian",
+      "title": "Ruang sampel",
+      "body": "**Ruang sampel** adalah kumpulan semua hasil yang mungkin. Setiap hasilnya disebut **titik sampel**.",
+      "visual": {
+        "type": "table",
+        "caption": "Ruang sampel",
+        "head": ["Benda", "Semua hasil yang mungkin"],
+        "rows": [["Uang logam", "Angka, Gambar (2 hasil)"], ["Dadu", "1, 2, 3, 4, 5, 6 (6 hasil)"]]
+      }
+    },
+    {
+      "id": "s3",
+      "phase": "contoh",
+      "title": "Contoh",
+      "body": "Sebuah dadu dilempar. Berapa peluang muncul **angka 3**?\n\nAngka 3 ada **1** sisi. Semua sisi dadu ada **6**."
+    },
+    {
+      "id": "s4",
+      "phase": "contoh",
+      "title": "Rumusnya",
+      "body": "Peluang teoretis muncul angka 3:",
+      "visual": {
+        "type": "formula",
+        "kind": "teoretis",
+        "top": "banyak hasil yang diharapkan, n(A)",
+        "bottom": "banyak semua kemungkinan, n(S)",
+        "example": { "top": 1, "bottom": 6 }
+      }
+    },
+    {
+      "id": "s5",
+      "phase": "cara",
+      "title": "Cara menghitung",
+      "steps": [
+        "Tulis **ruang sampel**: semua hasil yang mungkin. Hitung banyaknya, **n(S)**.",
+        "Tandai hasil yang **sesuai pertanyaan**. Hitung banyaknya, **n(A)**.",
+        "Tulis sebagai pecahan: **n(A) / n(S)**.",
+        "Periksa: hasilnya antara 0 dan 1."
+      ]
+    },
+    {
+      "id": "s6",
+      "phase": "cara",
+      "title": "Lihat dengan dadu",
+      "body": "Lempar dadu. Garis putus-putus menunjukkan peluang teoretis muncul angka 3, yaitu **1/6**.",
+      "visual": { "type": "sim", "object": "dadu", "event": "3", "showTheory": true }
+    },
+    { "id": "s7", "phase": "latihan", "itemId": "m2-i01" },
+    { "id": "s8", "phase": "latihan", "itemId": "m2-i02" },
+    { "id": "s9", "phase": "latihan", "itemId": "m2-i03" },
+    { "id": "s10", "phase": "latihan", "itemId": "m2-i04" }
+  ]
+}

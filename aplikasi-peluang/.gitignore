@@ -1,0 +1,13 @@
+node_modules/
+dist/
+android/app/release/
+*.keystore
+*.jks
+# data ekspor siswa tidak boleh di-commit (agents.md §7)
+*.csv
+!tests/fixtures/*.csv
+
+# hasil pengujian
+test-results/
+playwright-report/
+tests/e2e/screenshots/

@@ -1,0 +1,63 @@
+{
+  "id": "m1-l1",
+  "moduleId": "m1",
+  "order": 1,
+  "title": "Peluang Empiris",
+  "kind": "empiris",
+  "summary": "Peluang dari hasil percobaan",
+  "segments": [
+    {
+      "id": "s1",
+      "phase": "pengertian",
+      "title": "Apa itu peluang empiris?",
+      "body": "Peluang empiris adalah peluang yang diperoleh dari **hasil percobaan**.\n\nKita melakukan percobaan, mencatat hasilnya, lalu menghitung."
+    },
+    {
+      "id": "s2",
+      "phase": "pengertian",
+      "title": "Coba sendiri dulu",
+      "body": "Lempar koin beberapa kali. Lihat tabelnya: hasil percobaan bisa **berbeda-beda**.",
+      "visual": { "type": "sim", "object": "koin" }
+    },
+    {
+      "id": "s3",
+      "phase": "contoh",
+      "title": "Contoh",
+      "body": "Koin dilempar **10 kali**. Gambar muncul **6 kali**.",
+      "visual": {
+        "type": "table",
+        "caption": "Hasil 10 kali lemparan koin",
+        "head": ["Hasil", "Banyak muncul"],
+        "rows": [["Gambar", 6], ["Angka", 4], ["Jumlah", 10]]
+      }
+    },
+    {
+      "id": "s4",
+      "phase": "contoh",
+      "title": "Rumusnya",
+      "body": "Peluang empiris muncul gambar:",
+      "visual": {
+        "type": "formula",
+        "kind": "empiris",
+        "top": "banyak kejadian muncul",
+        "bottom": "banyak seluruh percobaan",
+        "example": { "top": 6, "bottom": 10 }
+      }
+    },
+    {
+      "id": "s5",
+      "phase": "cara",
+      "title": "Cara menghitung",
+      "steps": [
+        "Cari **banyak seluruh percobaan**. Contoh: 10 kali.",
+        "Cari **berapa kali kejadian itu muncul**. Contoh: gambar 6 kali.",
+        "Tulis sebagai pecahan: **muncul / seluruh percobaan** = 6/10.",
+        "Periksa: pembilang tidak boleh lebih besar dari penyebut."
+      ]
+    },
+    { "id": "s6", "phase": "latihan", "itemId": "m1-i01" },
+    { "id": "s7", "phase": "latihan", "itemId": "m1-i02" },
+    { "id": "s8", "phase": "latihan", "itemId": "m1-i03" },
+    { "id": "s9", "phase": "latihan", "itemId": "m1-i04" }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "_catatan": "SOAL CONTOH SEMENTARA buatan pengembang agar fitur latihan dapat diuji. Menurut interview ronde 5 no. 6, soal latihan disusun pemilik produk; seluruh isi file ini akan diganti. Sengaja dibuat berbeda dari soal instrumen-literasi.md (ronde 5 no. 7).",
+  "items": [
+    {
+      "id": "m1-i01", "moduleId": "m1", "type": "fraction", "sementara": true,
+      "probabilityKind": "empiris",
+      "stem": "Sebuah koin dilempar **20 kali**. Sisi angka muncul **9 kali**. Berapa peluang empiris muncul sisi angka?",
+      "answer": "9/20",
+      "distractors": [
+        { "answer": "20/9", "code": "TERBALIK" },
+        { "answer": "11/20", "code": "PAKAI_KOMPLEMEN" },
+        { "answer": "1/2", "code": "JENIS_TERTUKAR" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Apakah soal ini memberi data hasil percobaan?" },
+        { "level": 2, "text": "Berapa kali koin dilempar seluruhnya? Itu penyebutnya." },
+        { "level": 3, "text": "Contoh sejenis: koin dilempar 10 kali, gambar muncul 6 kali → 6/10." }
+      ],
+      "solution": ["Banyak seluruh percobaan = 20.", "Sisi angka muncul 9 kali.", "Peluang empiris = 9/20."],
+      "literacy": { "process": "employing", "context": "permainan" },
+      "difficulty": 1
+    },
+    {
+      "id": "m1-i02", "moduleId": "m1", "type": "fraction", "sementara": true,
+      "probabilityKind": "empiris",
+      "stem": "Dadu dilempar **30 kali**. Mata dadu 4 muncul **7 kali**. Berapa peluang empiris muncul mata dadu 4?",
+      "answer": "7/30",
+      "distractors": [
+        { "answer": "1/6", "code": "JENIS_TERTUKAR" },
+        { "answer": "30/7", "code": "TERBALIK" },
+        { "answer": "23/30", "code": "PAKAI_KOMPLEMEN" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Soal ini memakai hasil percobaan atau semua kemungkinan?" },
+        { "level": 2, "text": "Lihat angka \"30 kali\" dan \"7 kali\". Mana yang menjadi penyebut?" },
+        { "level": 3, "text": "Contoh sejenis: dadu dilempar 12 kali, mata 2 muncul 3 kali → 3/12." }
+      ],
+      "solution": ["Ada data percobaan, jadi pakai peluang empiris.", "Seluruh percobaan = 30, mata 4 muncul 7 kali.", "Peluang empiris = 7/30.", "Bukan 1/6, karena 1/6 adalah peluang teoretis."],
+      "literacy": { "process": "employing", "context": "permainan" },
+      "difficulty": 2
+    },
+    {
+      "id": "m1-i03", "moduleId": "m1", "type": "kind", "sementara": true,
+      "stem": "Rina melempar dadu **50 kali** dan mencatat hasilnya di tabel. Dari tabel itu ia menghitung peluang muncul mata 6. Peluang apa yang ia hitung?",
+      "answer": "empiris",
+      "hints": [
+        { "level": 1, "text": "Apakah Rina melakukan percobaan?" },
+        { "level": 2, "text": "Rina menghitung dari tabel hasil lemparannya." },
+        { "level": 3, "text": "Peluang dari hasil percobaan disebut peluang empiris." }
+      ],
+      "solution": ["Rina melempar dadu dan mencatat hasilnya.", "Peluang dihitung dari data percobaan.", "Jadi, peluang empiris."],
+      "literacy": { "process": "formulating", "context": "sehari-hari" },
+      "difficulty": 1
+    },
+    {
+      "id": "m1-i04", "moduleId": "m1", "type": "fraction", "sementara": true,
+      "probabilityKind": "empiris", "answerForm": "persen",
+      "stem": "Koin dilempar **50 kali**. Gambar muncul **26 kali**. Nyatakan peluang empiris muncul gambar dalam **persen**.",
+      "answer": "26/50",
+      "distractors": [
+        { "answer": "24/50", "code": "PAKAI_KOMPLEMEN" },
+        { "answer": "1/2", "code": "JENIS_TERTUKAR" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Hitung dulu pecahannya, baru ubah ke persen." },
+        { "level": 2, "text": "Pecahannya 26/50. Kalikan dengan 100%." },
+        { "level": 3, "text": "Contoh sejenis: 3/4 × 100% = 75%." }
+      ],
+      "solution": ["Peluang empiris = 26/50.", "26/50 × 100% = 52%."],
+      "literacy": { "process": "employing", "context": "permainan" },
+      "difficulty": 2
+    },
+    {
+      "id": "m2-i01", "moduleId": "m2", "type": "fraction", "sementara": true,
+      "probabilityKind": "teoretis",
+      "stem": "Sebuah dadu dilempar **sekali**. Berapa peluang teoretis muncul mata dadu **genap**?",
+      "answer": "3/6",
+      "distractors": [
+        { "answer": "6/3", "code": "TERBALIK" },
+        { "answer": "1/6", "code": "NA_SALAH" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Apa saja hasil yang mungkin saat dadu dilempar?" },
+        { "level": 2, "text": "Ruang sampel: 1, 2, 3, 4, 5, 6. Mana yang genap?" },
+        { "level": 3, "text": "Contoh sejenis: peluang muncul angka 3 → 1/6, karena angka 3 hanya ada 1." }
+      ],
+      "solution": ["Ruang sampel S = {1, 2, 3, 4, 5, 6}, n(S) = 6.", "Genap: A = {2, 4, 6}, n(A) = 3.", "P(genap) = 3/6 = 1/2."],
+      "literacy": { "process": "employing", "context": "permainan" },
+      "difficulty": 1
+    },
+    {
+      "id": "m2-i02", "moduleId": "m2", "type": "fraction", "sementara": true,
+      "probabilityKind": "teoretis",
+      "stem": "Sebuah dadu dilempar sekali. Berapa peluang muncul mata dadu **lebih dari 4**?",
+      "answer": "2/6",
+      "distractors": [
+        { "answer": "3/6", "code": "NA_SALAH" },
+        { "answer": "4/6", "code": "PAKAI_KOMPLEMEN" },
+        { "answer": "6/2", "code": "TERBALIK" }
+      ],
+      "hints": [
+        { "level": 1, "text": "\"Lebih dari 4\" itu angka berapa saja?" },
+        { "level": 2, "text": "Angka 4 tidak termasuk. Hitung n(A) dengan teliti." },
+        { "level": 3, "text": "Contoh sejenis: lebih dari 3 → {4, 5, 6} → 3/6." }
+      ],
+      "solution": ["n(S) = 6.", "Lebih dari 4: A = {5, 6}, n(A) = 2.", "P = 2/6 = 1/3."],
+      "literacy": { "process": "formulating", "context": "permainan" },
+      "difficulty": 2
+    },
+    {
+      "id": "m2-i03", "moduleId": "m2", "type": "fraction", "sementara": true,
+      "probabilityKind": "teoretis",
+      "stem": "Sebuah uang logam dilempar sekali. Berapa peluang teoretis muncul sisi **gambar**?",
+      "answer": "1/2",
+      "distractors": [{ "answer": "2/1", "code": "TERBALIK" }],
+      "hints": [
+        { "level": 1, "text": "Uang logam punya berapa sisi?" },
+        { "level": 2, "text": "Ruang sampel: {Angka, Gambar}. Ada berapa sisi gambar?" },
+        { "level": 3, "text": "Contoh sejenis: dadu, angka 3 → 1/6." }
+      ],
+      "solution": ["S = {Angka, Gambar}, n(S) = 2.", "Gambar ada 1, n(A) = 1.", "P = 1/2."],
+      "literacy": { "process": "employing", "context": "permainan" },
+      "difficulty": 1
+    },
+    {
+      "id": "m2-i04", "moduleId": "m2", "type": "kind", "sementara": true,
+      "stem": "Tanpa melempar dadu, Budi menghitung peluang muncul mata 5 dari semua sisi dadu. Peluang apa yang ia hitung?",
+      "answer": "teoretis",
+      "hints": [
+        { "level": 1, "text": "Apakah Budi melakukan percobaan?" },
+        { "level": 2, "text": "Budi hanya memakai semua kemungkinan sisi dadu." },
+        { "level": 3, "text": "Peluang dari semua kemungkinan disebut peluang teoretis." }
+      ],
+      "solution": ["Tidak ada percobaan.", "Budi menghitung dari semua kemungkinan.", "Jadi, peluang teoretis."],
+      "literacy": { "process": "formulating", "context": "sehari-hari" },
+      "difficulty": 1
+    },
+    {
+      "id": "m3-i01", "moduleId": "m3", "type": "kind", "sementara": true,
+      "stem": "Ayu melempar koin **40 kali**, gambar muncul **18 kali**. Ia menulis 18/40. Peluang apa itu?",
+      "answer": "empiris",
+      "hints": [
+        { "level": 1, "text": "Apakah ada data hasil percobaan?" },
+        { "level": 2, "text": "Ayu melempar 40 kali dan mencatat hasilnya." },
+        { "level": 3, "text": "Ada data percobaan → empiris." }
+      ],
+      "solution": ["Ada data percobaan: 40 lemparan, 18 gambar.", "Jadi, peluang empiris."],
+      "literacy": { "process": "formulating", "context": "permainan" },
+      "difficulty": 1
+    },
+    {
+      "id": "m3-i02", "moduleId": "m3", "type": "choice", "sementara": true,
+      "stem": "Sebuah dadu dilempar **600 kali**. Kira-kira berapa kali muncul mata dadu 3?",
+      "options": [
+        { "key": "A", "text": "60 kali", "code": "NS_SALAH", "feedback": "Coba cek lagi: peluang teoretis muncul mata 3 itu berapa? Lalu kalikan dengan 600." },
+        { "key": "B", "text": "100 kali" },
+        { "key": "C", "text": "300 kali", "code": "NA_SALAH", "feedback": "300 itu setengah dari 600. Apakah peluang muncul mata 3 sama dengan 1/2?" },
+        { "key": "D", "text": "600 kali", "feedback": "Tidak mungkin semua lemparan menghasilkan 3. Kalikan peluangnya dengan 600." }
+      ],
+      "answer": "B",
+      "hints": [
+        { "level": 1, "text": "Berapa peluang teoretis muncul mata 3?" },
+        { "level": 2, "text": "Peluangnya 1/6. Kira-kira muncul = peluang × banyak lemparan." },
+        { "level": 3, "text": "Contoh sejenis: koin dilempar 100 kali, gambar kira-kira 1/2 × 100 = 50 kali." }
+      ],
+      "solution": ["P(3) = 1/6.", "Kira-kira muncul = 1/6 × 600 = 100 kali.", "Hasil nyata bisa sedikit berbeda, tetapi mendekati 100."],
+      "literacy": { "process": "interpreting", "context": "permainan" },
+      "difficulty": 3
+    },
+    {
+      "id": "m3-i03", "moduleId": "m3", "type": "choice", "sementara": true,
+      "stem": "Koin dilempar **10 kali**, gambar muncul **7 kali**. Pernyataan mana yang **benar**?",
+      "options": [
+        { "key": "A", "text": "Koinnya pasti curang.", "feedback": "Belum tentu. Dengan 10 lemparan saja, hasil bisa jauh dari setengah." },
+        { "key": "B", "text": "Peluang teoretis gambar berubah menjadi 7/10.", "code": "JENIS_TERTUKAR" },
+        { "key": "C", "text": "Hasil percobaan bisa berbeda dari peluang teoretis, apalagi jika percobaannya sedikit." },
+        { "key": "D", "text": "Peluang empiris muncul gambar adalah 1/2.", "code": "JENIS_TERTUKAR" }
+      ],
+      "answer": "C",
+      "hints": [
+        { "level": 1, "text": "Apakah peluang teoretis bisa berubah karena percobaan?" },
+        { "level": 2, "text": "Peluang empirisnya 7/10, peluang teoretisnya tetap 1/2." },
+        { "level": 3, "text": "Ingat simulasi 1000 kali: makin banyak lemparan, makin dekat ke 1/2." }
+      ],
+      "solution": ["Peluang empiris = 7/10, peluang teoretis = 1/2.", "Peluang teoretis tidak berubah.", "Percobaan sedikit bisa menghasilkan angka yang jauh dari teoretis. Jadi C benar."],
+      "literacy": { "process": "reasoning", "context": "permainan" },
+      "difficulty": 3
+    },
+    {
+      "id": "m3-i04", "moduleId": "m3", "type": "fraction", "sementara": true,
+      "probabilityKind": "empiris",
+      "stem": "Dadu dilempar **60 kali**. Mata dadu 1 muncul **12 kali**. Berapa peluang empiris muncul mata dadu 1?",
+      "answer": "12/60",
+      "distractors": [
+        { "answer": "1/6", "code": "JENIS_TERTUKAR" },
+        { "answer": "60/12", "code": "TERBALIK" },
+        { "answer": "48/60", "code": "PAKAI_KOMPLEMEN" }
+      ],
+      "hints": [
+        { "level": 1, "text": "Ada data percobaan atau tidak?" },
+        { "level": 2, "text": "Ada: 60 lemparan. Mata 1 muncul berapa kali?" },
+        { "level": 3, "text": "Contoh sejenis: 20 lemparan, muncul 5 kali → 5/20." }
+      ],
+      "solution": ["Ada data percobaan → empiris.", "Peluang empiris = 12/60 = 1/5.", "Peluang teoretisnya 1/6, dan hasil percobaan mendekati nilai itu."],
+      "literacy": { "process": "employing", "context": "permainan" },
+      "difficulty": 2
+    }
+  ]
+}

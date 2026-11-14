@@ -1,0 +1,45 @@
+{
+  "id": "m3-l1",
+  "moduleId": "m3",
+  "order": 3,
+  "title": "Empiris atau Teoretis?",
+  "kind": "keduanya",
+  "summary": "Membedakan dan membandingkan",
+  "segments": [
+    {
+      "id": "s1",
+      "phase": "pengertian",
+      "title": "Kartu Pembeda",
+      "body": "Tanyakan satu hal pada soal:",
+      "visual": { "type": "compare" }
+    },
+    {
+      "id": "s2",
+      "phase": "contoh",
+      "title": "Contoh",
+      "body": "Koin dilempar 10 kali, gambar muncul 6 kali → ada data percobaan → **empiris**: 6/10.\n\nKoin punya 2 sisi, gambar 1 sisi → tanpa percobaan → **teoretis**: 1/2."
+    },
+    {
+      "id": "s3",
+      "phase": "contoh",
+      "title": "Percobaan diperbanyak",
+      "body": "Lempar koin **1000 kali**. Perhatikan garisnya: peluang empiris makin **mendekati** peluang teoretis 1/2.",
+      "visual": { "type": "sim", "object": "koin", "event": "G", "showTheory": true }
+    },
+    {
+      "id": "s4",
+      "phase": "cara",
+      "title": "Cara membedakan",
+      "steps": [
+        "Baca soal. Cari: **diketahui** apa, **ditanya** apa.",
+        "Ada data hasil percobaan (dilempar sekian kali, muncul sekian kali)? → **empiris**.",
+        "Tidak ada data percobaan, hanya benda dan kemungkinannya? → **teoretis**.",
+        "Jika percobaan diulang n kali, kejadian kira-kira muncul **peluang teoretis × n** kali."
+      ]
+    },
+    { "id": "s5", "phase": "latihan", "itemId": "m3-i01" },
+    { "id": "s6", "phase": "latihan", "itemId": "m3-i02" },
+    { "id": "s7", "phase": "latihan", "itemId": "m3-i03" },
+    { "id": "s8", "phase": "latihan", "itemId": "m3-i04" }
+  ]
+}
