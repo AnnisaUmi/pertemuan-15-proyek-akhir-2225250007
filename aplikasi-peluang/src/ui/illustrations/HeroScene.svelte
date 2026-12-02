@@ -6,7 +6,8 @@
 
 <svg class="hero-art" viewBox="0 0 300 210" aria-hidden="true" focusable="false">
   <!-- latar lembut -->
-  <ellipse cx="160" cy="118" rx="140" ry="88" fill="#fff" opacity="0.45" />
+  <ellipse cx="160" cy="118" rx="140" ry="88" fill="#ffffff" opacity="0.55" />
+  <ellipse cx="160" cy="150" rx="110" ry="40" fill="#38bdf8" opacity="0.18" />
   <!-- papan tulis -->
   <g transform="translate(118 18)">
     <rect width="104" height="70" rx="10" fill="#fff" stroke={PASTEL.serenity} stroke-width="3" />
@@ -31,13 +32,13 @@
     <circle r="8" fill="none" stroke="#c9a24a" stroke-width="1.5" />
   </g>
   <!-- kilau -->
-  <path d={sparkle(232, 30, 9)} fill={PASTEL.roseDeep} />
-  <path d={sparkle(276, 56, 6)} fill={PASTEL.serenity} />
-  <path d={sparkle(30, 70, 7)} fill={PASTEL.lilac} />
-  <path d={sparkle(108, 70, 5)} fill={PASTEL.butter} />
+  <path class="tw" style="animation-delay: 0.35s" d={sparkle(232, 30, 9)} fill={PASTEL.roseDeep} />
+  <path class="tw" style="animation-delay: 0.70s" d={sparkle(276, 56, 6)} fill={PASTEL.serenity} />
+  <path class="tw" style="animation-delay: 1.05s" d={sparkle(30, 70, 7)} fill={PASTEL.lilac} />
+  <path class="tw" style="animation-delay: 1.40s" d={sparkle(108, 70, 5)} fill={PASTEL.butter} />
   <!-- dua siswa -->
-  <Character x={18} y={64} scale={0.92} hair="curtain" hairColor={PASTEL.hairLilac} outfit={PASTEL.serenitySoft} prop="dice" />
-  <Character x={150} y={64} scale={0.92} hair="swept" hairColor={PASTEL.hairPink} outfit={PASTEL.rose} prop="coin" wink />
+  <Character x={18} y={64} scale={0.92} hair="curtain" hairColor={PASTEL.hairLilac} outfit={PASTEL.serenitySoft} prop="dice" motion="hop" delay={0} />
+  <Character x={150} y={64} scale={0.92} hair="swept" hairColor={PASTEL.hairPink} outfit={PASTEL.rose} prop="coin" wink motion="sway" delay={0.6} />
 </svg>
 
 <style>

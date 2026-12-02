@@ -8,6 +8,12 @@ export interface Settings {
   sound: boolean;
   haptics: boolean;
   lowFpsHintShown: boolean;
+  /** musik latar dari file lokal milik pengguna (public/audio/musik-latar.mp3); bawaan nyala (29 Nov 2026), bisa dimatikan */
+  music: boolean;
+  /** animasi karakter di beranda, layar pembuka, dan layar selesai */
+  motion: boolean;
+  /** tombol Tutor AI (Gemini lewat server tutor); guru bisa mematikannya, mis. saat tes */
+  aiTutor: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -17,6 +23,9 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: false,
   haptics: false,
   lowFpsHintShown: false,
+  music: true,
+  motion: true,
+  aiTutor: true,
 };
 
 export interface Profile {

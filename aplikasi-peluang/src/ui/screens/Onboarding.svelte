@@ -2,6 +2,9 @@
   /** Layar pembuka: siswa memilih 3D atau Gambar sederhana (FR-20, interview ronde 4 no. 3). */
   import { app, updateSettings } from '../../app/state.svelte';
   import WelcomeArt from '../illustrations/WelcomeArt.svelte';
+  import CustomArt from '../illustrations/CustomArt.svelte';
+  import { art } from '../../app/custom-art.svelte';
+  import AppLogo from '../components/AppLogo.svelte';
 
   function pilih(light: boolean) {
     updateSettings({ lightMode: light, displayChosen: true });
@@ -9,7 +12,8 @@
 </script>
 
 <main class="ob">
-  <WelcomeArt />
+  <span class="logo-r"><AppLogo size={44} /></span>
+  {#if art.chars.length || art.group}<div class="ca"><CustomArt compact /></div>{:else if art.checked}<WelcomeArt />{:else}<div class="ca-wait"></div>{/if}
   <h1>Selamat datang di<br /><span>PeluangKu EmpirisTeoretis</span></h1>
   <p>Pilih tampilan simulasi yang kamu suka:</p>
   <div class="choices">
@@ -36,7 +40,10 @@
 </main>
 
 <style>
-  .ob { min-height: 100vh; padding: 32px 16px; display: grid; align-content: center; gap: 16px; max-width: 520px; margin: 0 auto; text-align: center; }
+  .logo-r { position: absolute; right: 16px; top: 16px; }
+  .ca { width: min(100%, 360px); margin: 0 auto; }
+  .ca-wait { height: 170px; }
+  .ob { position: relative; min-height: 100vh; padding: 32px 16px; display: grid; align-content: center; gap: 16px; max-width: 520px; margin: 0 auto; text-align: center; }
   h1 { margin: 0; font-size: 22px; }
   h1 span { color: var(--primary); }
   p { margin: 0; }

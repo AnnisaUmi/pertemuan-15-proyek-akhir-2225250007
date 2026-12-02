@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rubrik Penilaian Tes Mathematical Literacy · Peluang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1f1f1f; --muted: #5c5c5c; --title: #111111; --pink: #333333; --blue: #333333;
+    --line: #d9d9d9; --rose-bg: #e9e9e9; --row: #f7f7f7; --card-border: #9e9e9e; --pink-border: #8c8c8c;
+  }
+  @page { size: A4; margin: 11mm 13mm 11mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); font-family: 'Nunito', system-ui, sans-serif; font-size: 10.2pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc { width: 184mm; margin: 0 auto; }
+  h1, h2, h3, .display { font-family: 'Itim', 'Nunito', cursive; font-weight: 400; }
+  b, strong { font-weight: 800; }
+
+  .head { position: relative; border: 2px solid var(--pink-border); border-radius: 16px; padding: 4.5mm 6mm 4mm;
+    background: linear-gradient(120deg, #f5f5f5 0%, #ececec 50%, #e3e3e3 100%); box-shadow: 0 3px 0 #cfcfcf; }
+  .badges { display: flex; justify-content: space-between; align-items: center; }
+  .pill { display: inline-block; border-radius: 999px; padding: 0.6mm 3.2mm; font-size: 9.4pt; font-weight: 800; background: #fff; }
+  .pill.brand { color: var(--blue); border: 1.4px solid var(--pink-border); }
+  .pill.brand .sub { color: var(--pink); font-weight: 700; }
+  .pill.cheer { color: var(--blue); border: 1.4px solid var(--card-border); }
+  .head h1 { margin: 1.6mm 0 0.4mm; font-size: 23pt; line-height: 1.15; color: var(--title); }
+  .head .subtitle { margin: 0; color: var(--muted); font-weight: 600; font-size: 10.4pt; max-width: 128mm; }
+  .head .author { margin: 1.4mm 0 0; font-size: 9pt; color: var(--muted); }
+  .head .author b { color: var(--ink); }
+  .mascot { position: absolute; right: 5mm; bottom: 3mm; width: 36mm; height: auto; }
+
+  .soal { margin-top: 6mm; }
+  .soal h2 { margin: 0 0 1mm; font-size: 15pt; color: var(--pink); break-after: avoid; }
+  .soal h2 .star { color: #555555; }
+  .ind { margin: 0 0 2.5mm; font-size: 8.8pt; font-weight: 700; color: var(--muted); }
+  .qtext { margin: 0 0 3mm; font-weight: 600; line-height: 1.6; }
+  .qtext .qask { font-weight: 800; color: #000000; }
+
+  table.t { width: 100%; border-collapse: separate; border-spacing: 0; border: 1.4px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 9.6pt; }
+  table.t th { background: var(--rose-bg); color: #1f1f1f; text-align: left; font-family: 'Itim', 'Nunito', cursive; font-weight: 400; font-size: 11pt; padding: 2mm 3mm; border-bottom: 1.4px solid var(--line); border-right: 1.4px solid var(--line); }
+  table.t td { padding: 2.2mm 3mm; border-bottom: 1.4px solid var(--line); border-right: 1.4px solid var(--line); font-weight: 600; vertical-align: top; }
+  table.t td:last-child, table.t th:last-child { border-right: none; }
+  table.t tbody tr td { background: var(--row); }
+  table.t td.tahap { font-weight: 800; white-space: nowrap; color: #1f1f1f; }
+  table.t td.c, table.t th.c { text-align: center; }
+  table.t tr { break-inside: avoid; }
+  table.t tr.sum td { background: var(--rose-bg); font-family: 'Itim', 'Nunito', cursive; font-weight: 400; font-size: 11pt; color: #1f1f1f; }
+  table.t tr:last-child td { border-bottom: none; }
+
+  .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .84em; line-height: 1.05; margin: 0 .1em; }
+  .fr > span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 .2em; }
+
+  .pedoman { margin-top: 6mm; break-inside: avoid; }
+  .pedoman h2 { margin: 0 0 1.5mm; font-size: 15pt; color: var(--pink); }
+  .pedoman ul { margin: 0; padding-left: 6mm; }
+  .pedoman li { margin-bottom: 1.2mm; font-weight: 600; }
+
+  .rekap-page { break-before: page; page-break-before: always; }
+  .rekap-page h2 { margin: 0 0 1mm; font-size: 16pt; color: var(--pink); }
+  .rekap-page .note { margin: 0 0 4mm; font-size: 9pt; font-weight: 700; color: var(--muted); }
+  table.rk td { height: 8.6mm; }
+  table.rk th { text-align: center; }
+  table.rk th:nth-child(2) { text-align: left; }
+
+  @media screen {
+    body { background: #eeeeee; padding: 8mm 0; }
+    .doc { background: #fff; padding: 11mm 13mm; width: 210mm; box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="dadu" viewBox="0 0 80 80">
+      <rect x="8" y="14" width="58" height="58" rx="13" fill="#fff" stroke="#2b2b2b" stroke-width="4" />
+      <path d="M22 14 l6 -9 l6 9 z M34 14 l6 -9 l6 9 z" fill="#bdbdbd" stroke="#333333" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="37" cy="12" r="3.2" fill="#333333" />
+      <circle cx="22" cy="28" r="3.6" fill="#2b2b2b" />
+      <circle cx="52" cy="58" r="3.6" fill="#2b2b2b" />
+      <ellipse cx="29" cy="45" rx="2.6" ry="3.4" fill="#1f1f1f" />
+      <ellipse cx="45" cy="45" rx="2.6" ry="3.4" fill="#1f1f1f" />
+      <path d="M33 51 q4 4 8 0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" />
+      <ellipse cx="23" cy="51" rx="4" ry="2.4" fill="#bdbdbd" opacity=".75" />
+      <ellipse cx="51" cy="51" rx="4" ry="2.4" fill="#bdbdbd" opacity=".75" />
+    </symbol>
+    <symbol id="koin" viewBox="0 0 70 86">
+      <ellipse cx="35" cy="82" rx="18" ry="3" fill="#1f1f1f" opacity=".08" />
+      <circle cx="35" cy="38" r="27" fill="#d9d9d9" stroke="#6e6e6e" stroke-width="3.5" />
+      <circle cx="35" cy="38" r="20" fill="none" stroke="#6e6e6e" stroke-width="1.6" stroke-dasharray="3 3" />
+      <ellipse cx="27" cy="35" rx="3" ry="3.8" fill="#1f1f1f" />
+      <ellipse cx="43" cy="35" rx="3" ry="3.8" fill="#1f1f1f" />
+      <circle cx="28" cy="33.6" r="1" fill="#fff" /><circle cx="44" cy="33.6" r="1" fill="#fff" />
+      <path d="M31 43 q4 4 8 0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" />
+      <ellipse cx="21" cy="42" rx="4" ry="2.4" fill="#c8c8c8" opacity=".8" />
+      <ellipse cx="49" cy="42" rx="4" ry="2.4" fill="#c8c8c8" opacity=".8" />
+      <path d="M13 60 q22 9 44 0 l-2 7 q-20 7 -40 0 z" fill="#b0b0b0" stroke="#333333" stroke-width="1.6" />
+      <path d="M48 64 l5 12 l-7 -2 z" fill="#b0b0b0" stroke="#333333" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M22 76 q-4 6 2 7 h7 q3 -2 0 -5 z M48 76 q4 6 -2 7 h-7 q-3 -2 0 -5 z" fill="#8a8a8a" />
+    </symbol>
+    <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0 Q10 10 20 10 Q10 10 10 20 Q10 10 0 10 Q10 10 10 0Z" /></symbol>
+  </defs>
+</svg>
+
+<main class="doc">
+  <header class="head">
+    <div class="badges">
+      <span class="pill brand">✦ PeluangKu <span class="sub">· Peluang Empiris &amp; Teoretis</span></span>
+      <span class="pill cheer">Untuk peneliti ✎</span>
+    </div>
+    <h1>Rubrik Penilaian Tes Mathematical Literacy</h1>
+    <p class="subtitle">Uji coba instrumen · siswa SMP kelas IX · untuk peneliti, jangan dibagikan ke siswa · skor maksimum 6 per soal, total 24</p>
+    <p class="author">Disusun oleh: <b>Annisa Umi Solihat</b> · NIM 2225250007 · Kelas 3F</p>
+    <svg class="mascot" viewBox="0 0 160 110" aria-hidden="true">
+      <use href="#dadu" x="0" y="22" width="84" height="84" />
+      <use href="#koin" x="86" y="22" width="70" height="86" />
+      <use href="#spark" x="120" y="2" width="14" height="14" fill="#555555" />
+      <use href="#spark" x="2" y="10" width="9" height="9" fill="#b0b0b0" />
+    </svg>
+  </header>
+
+  <!-- ===== SOAL 1 ===== -->
+  <section class="soal">
+    <h2><span class="star">★</span> Soal 1 · Mathematical Reasoning</h2>
+    <p class="ind">Siswa mampu mengidentifikasi hubungan matematis, membandingkan alternatif, memberikan alasan, dan menentukan keputusan yang dapat dipertanggungjawabkan.</p>
+    <p class="qtext"><b>Pemilihan Kotak Undian.</b> Dalam sebuah permainan matematika, tersedia dua kotak undian berisi kartu angka. Kotak A berisi 5 kartu bernomor genap dan 3 kartu bernomor ganjil (total 8 kartu). Kotak B berisi 10 kartu bernomor genap dan 5 kartu bernomor ganjil (total 15 kartu). Peserta diminta memilih satu kotak untuk mengambil satu kartu secara acak dengan target mendapatkan kartu bernomor ganjil agar menang. <span class="qask">Dari kotak manakah peserta sebaiknya mengambil kartu? Jelaskan alasan matematis Anda.</span></p>
+    <table class="t">
+      <thead><tr><th style="width:15%">Tahap</th><th>Kisi-kisi jawaban</th><th class="c" style="width:10%">Skor</th></tr></thead>
+      <tbody>
+        <tr><td class="tahap">Tahap 1</td><td>Peluang mendapat kartu ganjil di Kotak A = <span class="fr"><span>3</span><span>8</span></span> = 0,375 (atau 37,5%).</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 2</td><td>Peluang mendapat kartu ganjil di Kotak B = <span class="fr"><span>5</span><span>15</span></span> = <span class="fr"><span>1</span><span>3</span></span> ≈ 0,333 (atau 33,3%).</td><td class="c">2</td></tr>
+        <tr><td class="tahap">Tahap 3</td><td>Membandingkan peluang kedua kotak: <span class="fr"><span>3</span><span>8</span></span> &gt; <span class="fr"><span>5</span><span>15</span></span> (0,375 &gt; 0,333).</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 4</td><td>Peserta sebaiknya memilih Kotak A.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 5</td><td>Alasannya, meskipun jumlah kartu ganjil di Kotak B lebih banyak (5 kartu), perbandingan/peluang terambilnya kartu ganjil di Kotak A lebih besar (37,5% dibanding 33,3%).</td><td class="c">1</td></tr>
+        <tr class="sum"><td colspan="2">Skor maksimum</td><td class="c">6</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== SOAL 2 ===== -->
+  <section class="soal">
+    <h2><span class="star">★</span> Soal 2 · Formulating Situations Mathematically</h2>
+    <p class="ind">Siswa mampu mengidentifikasi informasi relevan, menentukan besaran, dan menerjemahkan situasi nyata menjadi model matematika.</p>
+    <p class="qtext"><b>Percobaan Dadu dan Koin.</b> Kelompok Andi melakukan percobaan melempar sebuah dadu bermata enam dan sebuah uang logam secara bersamaan sebanyak 1 kali. Mereka ingin mengetahui total seluruh kemungkinan hasil yang terjadi serta banyaknya titik sampel yang memunculkan sisi angka pada koin dan bilangan prima pada dadu. <span class="qask">Ubahlah situasi tersebut menjadi model matematika, lalu tentukan jumlah titik sampel yang dimaksud.</span></p>
+    <table class="t">
+      <thead><tr><th style="width:15%">Tahap</th><th>Kisi-kisi jawaban</th><th class="c" style="width:10%">Skor</th></tr></thead>
+      <tbody>
+        <tr><td class="tahap">Tahap 1</td><td>Diketahui ruang sampel dadu S<sub>1</sub> = {1, 2, 3, 4, 5, 6} sehingga n(S<sub>1</sub>) = 6; dan ruang sampel koin S<sub>2</sub> = {Angka, Gambar} sehingga n(S<sub>2</sub>) = 2.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 2</td><td>Total ruang sampel gabungan n(S) = 6 × 2 = 12 titik sampel.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 3</td><td>Kejadian bilangan prima pada dadu A = {2, 3, 5}, maka n(A) = 3.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 4</td><td>Kejadian sisi angka pada koin B = {Angka}, maka n(B) = 1.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 5</td><td>Model matematika banyak titik sampel kejadian gabungan: n(A ∩ B) = n(A) × n(B) = 3 × 1.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 6</td><td>Jadi, terdapat 3 titik sampel yang memenuhi, yaitu {(A, 2), (A, 3), (A, 5)}.</td><td class="c">1</td></tr>
+        <tr class="sum"><td colspan="2">Skor maksimum</td><td class="c">6</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== SOAL 3 ===== -->
+  <section class="soal">
+    <h2><span class="star">★</span> Soal 3 · Employing Mathematical Concepts, Facts, and Procedures</h2>
+    <p class="ind">Siswa mampu memilih serta menggunakan konsep, operasi, prosedur, dan strategi matematika untuk memperoleh solusi.</p>
+    <p class="qtext"><b>Pengambilan Bola dalam Kantong.</b> Sebuah kantong berisi 4 bola merah, 3 bola kuning, dan 3 bola hijau. Jika diambil dua bola secara berurutan satu per satu tanpa pengembalian, berapakah peluang terambilnya bola pertama berwarna merah dan bola kedua berwarna kuning? <span class="qask">Tunjukkan langkah perhitungan Anda.</span></p>
+    <table class="t">
+      <thead><tr><th style="width:15%">Tahap</th><th>Kisi-kisi jawaban</th><th class="c" style="width:10%">Skor</th></tr></thead>
+      <tbody>
+        <tr><td class="tahap">Tahap 1</td><td>Total bola mula-mula dalam kantong n(S) = 4 + 3 + 3 = 10 bola.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 2</td><td>Peluang terambil bola merah pada pengambilan pertama: P(M<sub>1</sub>) = <span class="fr"><span>4</span><span>10</span></span> = <span class="fr"><span>2</span><span>5</span></span>.</td><td class="c">2</td></tr>
+        <tr><td class="tahap">Tahap 3</td><td>Karena bola pertama tidak dikembalikan, sisa bola adalah 9 dan bola kuning tetap 3. Peluang terambil bola kuning kedua: P(K<sub>2</sub>|M<sub>1</sub>) = <span class="fr"><span>3</span><span>9</span></span> = <span class="fr"><span>1</span><span>3</span></span>.</td><td class="c">2</td></tr>
+        <tr><td class="tahap">Tahap 4</td><td>Peluang kejadian majemuk bersyarat: P(M<sub>1</sub> ∩ K<sub>2</sub>) = <span class="fr"><span>4</span><span>10</span></span> × <span class="fr"><span>3</span><span>9</span></span> = <span class="fr"><span>12</span><span>90</span></span> = <span class="fr"><span>2</span><span>15</span></span>.</td><td class="c">1</td></tr>
+        <tr class="sum"><td colspan="2">Skor maksimum</td><td class="c">6</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ===== SOAL 4 ===== -->
+  <section class="soal">
+    <h2><span class="star">★</span> Soal 4 · Interpreting, Applying, and Evaluating Mathematical Outcomes</h2>
+    <p class="ind">Siswa mampu menafsirkan hasil matematika dalam konteks, menilai kewajaran hasil, dan mengambil keputusan berdasarkan hasil perhitungan.</p>
+    <p class="qtext"><b>Permainan Dadu Berhadiah.</b> Siti merancang sebuah permainan ketangkasan menggunakan dua buah dadu dengan peluang teoretis menang sebesar <span class="fr"><span>1</span><span>6</span></span>. Setelah melakukan uji coba sebanyak 120 kali putaran, tercatat pemain menang sebanyak 35 kali. Siti menyimpulkan bahwa rumus peluang teoretis di buku keliru karena kemenangan nyata jauh lebih banyak. <span class="qask">Apakah Anda setuju dengan kesimpulan Siti? Jelaskan analisis Anda.</span></p>
+    <table class="t">
+      <thead><tr><th style="width:15%">Tahap</th><th>Kisi-kisi jawaban</th><th class="c" style="width:10%">Skor</th></tr></thead>
+      <tbody>
+        <tr><td class="tahap">Tahap 1</td><td>Frekuensi harapan teoretis dari 120 percobaan: F<sub>h</sub> = <span class="fr"><span>1</span><span>6</span></span> × 120 = 20 kali kemenangan.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 2</td><td>Peluang empiris dari hasil percobaan Siti: P(E) = <span class="fr"><span>35</span><span>120</span></span> = <span class="fr"><span>7</span><span>24</span></span> ≈ 0,292 (29,2%).</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 3</td><td>Selisih antara 35 kali (empiris) dan 20 kali (teoretis) adalah hal yang wajar terjadi dalam percobaan acak.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 4</td><td>Tidak setuju dengan kesimpulan Siti bahwa rumus teoretis di buku keliru.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 5</td><td>Peluang empiris merupakan hasil percobaan nyata yang berfluktuasi, sedangkan peluang teoretis adalah nilai harapan ideal jangka panjang.</td><td class="c">1</td></tr>
+        <tr><td class="tahap">Tahap 6</td><td>Jadi, teori tetap benar; nilai peluang empiris baru akan mendekati nilai teoretis (<span class="fr"><span>1</span><span>6</span></span>) apabila percobaan diulang jauh lebih banyak lagi.</td><td class="c">1</td></tr>
+        <tr class="sum"><td colspan="2">Skor maksimum</td><td class="c">6</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="pedoman">
+    <h2>Rekapitulasi skor maksimum</h2>
+    <table class="t">
+      <thead><tr><th>Indikator Mathematical Literacy</th><th class="c" style="width:22%">Skor maksimum</th></tr></thead>
+      <tbody>
+        <tr><td>1. Mathematical Reasoning</td><td class="c">6</td></tr>
+        <tr><td>2. Formulating Situations Mathematically</td><td class="c">6</td></tr>
+        <tr><td>3. Employing Mathematical Concepts, Facts, and Procedures</td><td class="c">6</td></tr>
+        <tr><td>4. Interpreting, Applying, and Evaluating Mathematical Outcomes</td><td class="c">6</td></tr>
+        <tr class="sum"><td>Total skor keseluruhan</td><td class="c">24</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="pedoman">
+    <h2>Pedoman umum penskoran</h2>
+    <ul>
+      <li><b>Skor penuh:</b> diberikan apabila siswa menunjukkan seluruh tahapan penyelesaian secara runtut, menggunakan konsep/prosedur matematika yang tepat, dan menyertakan kesimpulan sesuai konteks soal.</li>
+      <li><b>Skor parsial:</b> tetap diberikan pada tahapan berpikir awal yang sudah benar meskipun siswa melakukan kekeliruan perhitungan pada tahapan akhir.</li>
+    </ul>
+  </section>
+
+  <!-- ===== LEMBAR REKAP ===== -->
+  <section class="rekap-page">
+    <h2>Lembar rekap skor uji coba instrumen</h2>
+    <p class="note">Diisi peneliti setelah menilai lembar uji coba siswa kelas 9. Nilai = total skor ÷ 24 × 100.</p>
+    <table class="t rk">
+      <thead><tr><th style="width:7%">No.</th><th style="width:19%">Kode siswa</th><th>S1<br />(0–6)</th><th>S2<br />(0–6)</th><th>S3<br />(0–6)</th><th>S4<br />(0–6)</th><th>Total<br />(0–24)</th><th>Nilai<br />(0–100)</th></tr></thead>
+      <tbody>
+        <tr><td class="c">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">7</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">8</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">9</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">10</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">11</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="c">12</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="sum"><td colspan="2">Rata-rata</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

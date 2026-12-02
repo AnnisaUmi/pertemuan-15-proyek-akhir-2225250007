@@ -25,6 +25,10 @@ Setiap keputusan desain harus bisa dikaitkan ke salah satu prinsip di bawah. Jik
 
 ### 2.1 Warna (design tokens)
 
+> **Diperbarui 2 Des 2026:** tema aktif sekarang **biru langit-putih** (`src/ui/tokens.css`; empiris = biru, teoretis = ungu, periksa = oranye, benar = hijau; kontras ≥ 4,5:1). Catatan lama:
+>
+> **Diperbarui 29 Nov 2026 (permintaan pemilik produk):** tema **hitam-merah-biru "api membara"** menggantikan palet pink-biru di bawah. Nilai aktif ada di `src/ui/tokens.css`. Makna tetap: empiris = biru, teoretis = merah koral, periksa = oranye, benar = hijau, tombol utama = merah. Banner beranda selalu gelap dengan teks putih. Semua pasangan teks–latar ≥ 4,5:1 (dihitung ulang).
+
 Palet sengaja dibatasi. Warna hanya dipakai untuk **makna**, bukan hiasan.
 
 > **Keputusan interview (14 Nov 2026):** ronde 2: tampilan sederhana bernuansa **ramah mata (soft color)** untuk menjaga beban kognitif. Ronde 4: nuansa **pink-biru soft lembut** ("kesannya seperti warna fandom Seventeen"). Palet terinspirasi pasangan warna *rose quartz* dan *serenity*. Aplikasi **tidak** memakai nama, logo, foto, atau atribut grup tersebut, hanya nuansa warnanya.

@@ -3,7 +3,8 @@
   export type IconName =
     | 'book' | 'flask' | 'user' | 'play' | 'arrow-left' | 'arrow-right' | 'rotate' | 'check'
     | 'bulb' | 'book-open' | 'trash' | 'dice' | 'coin' | 'chart' | 'sparkle' | 'sun' | 'moon'
-    | 'phone' | 'volume' | 'vibrate' | 'cube' | 'image' | 'scale' | 'table' | 'home' | 'target';
+    | 'phone' | 'volume' | 'vibrate' | 'cube' | 'image' | 'scale' | 'table' | 'home' | 'target'
+    | 'music' | 'music-off' | 'motion' | 'close';
 </script>
 
 <script lang="ts">
@@ -73,6 +74,14 @@
     <path d="M12 3v18" /><path d="M7 21h10" /><path d="M5 7h14" /><path d="m5 7-3 7a3.5 3.5 0 0 0 6 0z" /><path d="m19 7-3 7a3.5 3.5 0 0 0 6 0z" />
   {:else if name === 'table'}
     <rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M10 4v16" />
+  {:else if name === 'music'}
+    <path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" />
+  {:else if name === 'music-off'}
+    <path d="M9 18V9M9 5.5V5l11-2v10" /><circle cx="6" cy="18" r="3" /><path d="M3 3l18 18" />
+  {:else if name === 'motion'}
+    <circle cx="12" cy="7" r="3" /><path d="M8 21l2-7 4 1 2 6" /><path d="M5 12c2-2 4-2 7-2s5 1 7 3" />
+  {:else if name === 'close'}
+    <path d="M6 6l12 12M18 6 6 18" />
   {:else if name === 'target'}
     <circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" fill="currentColor" />
   {/if}

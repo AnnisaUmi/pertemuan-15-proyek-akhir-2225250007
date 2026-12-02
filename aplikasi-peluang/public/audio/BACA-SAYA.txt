@@ -1,0 +1,2 @@
+Taruh file lagu bernama musik-latar.mp3 di folder ini.
+Gunakan lagu yang memang boleh kamu pakai. File di folder ini tidak ikut di-commit ke Git.

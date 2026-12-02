@@ -1,0 +1,10 @@
+Gambar/video kustom (opsional). Aplikasi otomatis memakai file berikut jika ada:
+
+  logo.png / logo.jpg / logo.jpeg / logo.webp      -> logo di pojok kanan atas
+  karakter-1, karakter-2, ... (s/d 20)              -> tiap karakter dianimasikan TERPISAH di beranda
+      format: png, webp, jpg, jpeg, ATAU video mp4/webm (diputar tanpa suara & berulang)
+      karakter-2 juga tampil di Lab Simulasi, karakter-3 di Profil (Saya)
+  karakter.png / karakter.jpg                       -> satu gambar grup, dipakai jika karakter-1 tidak ada
+
+Gunakan gambar/video yang memang boleh kamu pakai. File di folder ini tidak ikut di-commit ke Git.
+Jika folder kosong, aplikasi memakai ilustrasi orisinal bawaan.

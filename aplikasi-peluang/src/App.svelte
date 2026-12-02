@@ -6,14 +6,31 @@
   import Saya from './ui/screens/Saya.svelte';
   import Onboarding from './ui/screens/Onboarding.svelte';
   import Icon from './ui/components/Icon.svelte';
+  import { checkMusic, resumeOnFirstTouch } from './app/music.svelte';
+  import { checkArt } from './app/custom-art.svelte';
+  import LockScreen from './ui/screens/LockScreen.svelte';
+  import TutorPanel from './ui/components/TutorPanel.svelte';
+  import { tutorCtx } from './app/tutor.svelte';
+  import { isUnlocked } from './app/lock';
 
-  void initApp();
+  /** kunci layar: selalu muncul pertama setiap aplikasi dibuka (sebelum layar pembuka/beranda) */
+  let unlocked = $state(isUnlocked());
+
+  resumeOnFirstTouch();
+  void initApp().then(() => Promise.all([checkMusic(), checkArt()]));
 
   const tab = $derived(app.screen.name === 'lesson' ? 'home' : app.screen.name);
+
+  const SCREEN_NAME: Record<string, string> = { home: 'Beranda / Peta Belajar', lab: 'Lab Simulasi (lempar koin dan dadu)', saya: 'Profil dan rapor', lesson: 'Pelajaran' };
+  $effect(() => {
+    tutorCtx.screen = SCREEN_NAME[app.screen.name] ?? '';
+  });
 </script>
 
 {#if !app.ready}
   <p class="loading">Memuat…</p>
+{:else if !unlocked}
+  <LockScreen onunlock={() => (unlocked = true)} />
 {:else if !app.settings.displayChosen}
   <Onboarding />
 {:else}
@@ -35,6 +52,9 @@
     </nav>
     <div class="spacer"></div>
   {/if}
+  {#if app.settings.aiTutor}
+    <TutorPanel />
+  {/if}
 {/if}
 
 <style>
@@ -48,6 +68,7 @@
   .bottom button { border: none; background: none; min-height: 60px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
   .bottom .ic { display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px; }
   .bottom button.on { color: var(--primary); }
-  .bottom button.on .ic { background: color-mix(in srgb, var(--rose) 70%, transparent); }
+  .bottom button.on .ic { background: color-mix(in srgb, var(--rose) 70%, transparent); animation: navpop 0.4s ease-out; }
+  :global(html[data-motion='off']) .bottom button.on .ic { animation: none; }
   .spacer { height: 76px; }
 </style>

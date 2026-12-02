@@ -11,14 +11,21 @@
     "lint": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "test": "vitest run",
     "test:e2e": "vite build && playwright test",
-    "validate:content": "vitest run tests/unit/content.test.ts"
+    "validate:content": "vitest run tests/unit/content.test.ts",
+    "ai-server": "node --env-file-if-exists=server/.env server/ai-server.mjs",
+    "dev:all": "node scripts/dev-all.mjs",
+    "dev:hp": "node scripts/dev-all.mjs --host",
+    "apk": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-apk.ps1"
   },
   "dependencies": {
+    "@capacitor/android": "9.0.0",
+    "@capacitor/core": "9.0.0",
     "@fontsource/nunito": "5.3.0",
     "dexie": "4.4.7",
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "9.0.0",
     "@playwright/test": "1.65.1",
     "@sveltejs/vite-plugin-svelte": "7.3.1",
     "@tsconfig/svelte": "5.0.9",

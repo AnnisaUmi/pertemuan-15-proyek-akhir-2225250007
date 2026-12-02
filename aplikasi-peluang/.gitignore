@@ -11,3 +11,21 @@ android/app/release/
 test-results/
 playwright-report/
 tests/e2e/screenshots/
+
+# aset pihak ketiga yang ditaruh pemilik sendiri (lagu, gambar): jangan disebarkan lewat Git
+public/audio/*
+!public/audio/BACA-SAYA.txt
+public/ilustrasi/*
+!public/ilustrasi/BACA-SAYA.txt
+
+# rahasia: API Key Gemini hanya di server/.env (jangan pernah di-commit)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+
+# hasil build APK (berisi aset pihak ketiga; bagikan langsung, jangan di-commit)
+apk/
+*.apk

@@ -1,12 +1,16 @@
 <script lang="ts">
   import SimPanel from '../components/SimPanel.svelte';
   import Icon from '../components/Icon.svelte';
+  import AppLogo from '../components/AppLogo.svelte';
+  import MusicButton from '../components/MusicButton.svelte';
+  import TutorButton from '../components/TutorButton.svelte';
 
   let object = $state<'koin' | 'dadu'>('koin');
   let showTheory = $state(true);
 </script>
 
-<header class="head">
+<header class="head light-bg">
+  <div class="corner"><TutorButton /><MusicButton /><AppLogo /></div>
   <h1><span class="h-ic"><Icon name="flask" size={24} /></span> Lab Simulasi</h1>
   <p class="muted">Tebak dulu, lempar, lalu bandingkan hasilnya.</p>
 </header>
@@ -21,12 +25,15 @@
     Tampilkan peluang teoretis sebagai pembanding
   </label>
   {#key `${object}-${showTheory}`}
-    <SimPanel {object} {showTheory} allowPrediction />
+    <SimPanel {object} {showTheory} allowPrediction buddy={2} />
   {/key}
 </main>
 
 <style>
-  .head { padding: 20px 16px 4px; max-width: 640px; margin: 0 auto; }
+  .head { position: relative; padding: 20px 16px 4px; max-width: 640px; margin: 0 auto; }
+  .corner { position: absolute; right: 16px; top: 14px; display: flex; gap: 8px; align-items: center; }
+  .head h1, .head p { padding-right: 0; }
+  .head { padding-top: 70px; }
   h1 { margin: 0; font-size: 24px; }
   .head p { margin: 2px 0 0; }
   .wrap { padding: 12px 16px; display: grid; gap: 12px; max-width: 640px; margin: 0 auto; }

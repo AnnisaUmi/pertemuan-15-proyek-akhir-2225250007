@@ -3,7 +3,12 @@
   import { lessons, itemsOfLesson } from '../../data/content-loader';
   import { itemRecords, resetAll, type ItemRecord } from '../../app/progress';
   import { app, updateSettings } from '../../app/state.svelte';
+  import { music, setMusic } from '../../app/music.svelte';
   import Icon, { type IconName } from '../components/Icon.svelte';
+  import AppLogo from '../components/AppLogo.svelte';
+  import CharSticker from '../illustrations/CharSticker.svelte';
+  import MusicButton from '../components/MusicButton.svelte';
+  import TutorButton from '../components/TutorButton.svelte';
 
   type Theme = 'light' | 'dark' | 'system';
   const THEMES: { v: Theme; t: string; icon: IconName }[] = [
@@ -42,7 +47,7 @@
   }
 </script>
 
-<header class="head"><h1>Saya</h1></header>
+<header class="head light-bg"><div class="me"><h1>Saya</h1><CharSticker n={3} size={70} motion="nod" tilt={0} cheer={totalGot} /></div><div class="corner"><TutorButton /><MusicButton /><AppLogo /></div></header>
 
 <main class="wrap">
   <section class="card" data-testid="rapor">
@@ -87,6 +92,21 @@
       <span class="lbl"><Icon name="vibrate" size={20} /> Getar saat mendarat</span>
       <input type="checkbox" checked={app.settings.haptics} onchange={(e) => updateSettings({ haptics: e.currentTarget.checked })} />
     </label>
+    <label class="sw">
+      <span class="lbl"><Icon name="music" size={20} /> Musik latar</span>
+      <input type="checkbox" checked={app.settings.music && music.available} disabled={!music.available} onchange={(e) => setMusic(e.currentTarget.checked)} data-testid="musik" />
+    </label>
+    {#if music.checked && !music.available}
+      <p class="muted small">Belum ada file lagu. Taruh lagu yang boleh kamu pakai di <code>public/audio/musik-latar.mp3</code>, lalu buka ulang aplikasi.</p>
+    {/if}
+    <label class="sw">
+      <span class="lbl"><Icon name="motion" size={20} /> Animasi karakter</span>
+      <input type="checkbox" checked={app.settings.motion} onchange={(e) => updateSettings({ motion: e.currentTarget.checked })} data-testid="animasi" />
+    </label>
+    <label class="sw">
+      <span class="lbl"><Icon name="sparkle" size={20} /> Tutor AI (butuh internet)</span>
+      <input type="checkbox" checked={app.settings.aiTutor} onchange={(e) => updateSettings({ aiTutor: e.currentTarget.checked })} data-testid="tutor-sakelar" />
+    </label>
   </section>
 
   <section class="card">
@@ -105,7 +125,9 @@
 </main>
 
 <style>
-  .head { padding: 20px 16px 4px; max-width: 640px; margin: 0 auto; }
+  .head { padding: 20px 16px 4px; max-width: 640px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .corner { display: flex; gap: 8px; align-items: center; }
+  .me { display: flex; align-items: center; gap: 12px; }
   h1 { margin: 0; font-size: 24px; }
   .wrap { padding: 12px 16px; display: grid; gap: 12px; max-width: 640px; margin: 0 auto; }
   h2 { margin: 0 0 8px; font-size: 19px; }

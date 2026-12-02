@@ -25,6 +25,7 @@
   import ConvergenceChart from './ConvergenceChart.svelte';
   import Icon from './Icon.svelte';
   import StageArt from '../illustrations/StageArt.svelte';
+  import CharSticker from '../illustrations/CharSticker.svelte';
   import type { SimScene3D } from '../../three/sim-scene';
 
   let {
@@ -32,7 +33,11 @@
     event: initialEvent,
     showTheory = false,
     allowPrediction = false,
-  }: { object: 'koin' | 'dadu'; event?: string; showTheory?: boolean; allowPrediction?: boolean } = $props();
+    buddy = 0,
+  }: { object: 'koin' | 'dadu'; event?: string; showTheory?: boolean; allowPrediction?: boolean; buddy?: number } = $props();
+  /** teman karakter di panggung (Lab): melompat tiap lemparan, berputar gembira setelah 100× / 1000× */
+  let throws = $state(0);
+  let cheers = $state(0);
 
   const rng = createCryptoRng();
   const space = $derived(sampleSpace(object));
@@ -82,6 +87,10 @@
   onDestroy(() => scene?.dispose());
 
   async function lempar(n: number) {
+    if (!busy) {
+      throws++;
+      if (n >= 100) cheers++;
+    }
     if (busy) return;
     busy = true;
     predResult = null;
@@ -141,7 +150,10 @@
 
 <section class="sim card" data-testid="sim-{object}">
   <div class="stage">
-    <StageArt {object} />
+    <StageArt {object} {tick} />
+    {#if buddy}
+      <span class="buddy"><CharSticker n={buddy} size={72} motion="sway" tilt={-6} tick={throws} cheer={cheers} /></span>
+    {/if}
     {#if use3D}
       <div class="three" bind:this={host}></div>
     {:else}
@@ -231,6 +243,8 @@
   .stage { position: relative; height: 220px; border-radius: 12px; background: var(--surface-alt); overflow: hidden; }
   .stage > :global(.wrap) { position: relative; z-index: 1; }
   .three { position: absolute; inset: 0; z-index: 1; }
+  /* teman karakter (Lab): pojok kiri bawah, di atas kanvas agar bisa diketuk, jauh dari koin/dadu di tengah */
+  .buddy { position: absolute; left: 10px; bottom: 8px; z-index: 3; }
   .three :global(canvas) { display: block; width: 100% !important; height: 100% !important; }
   /* label hasil di pojok kiri atas, di atas ilustrasi, agar selalu terbaca */
   .last { position: absolute; left: 8px; top: 8px; z-index: 2; padding: 4px 12px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); font-size: 14px; }

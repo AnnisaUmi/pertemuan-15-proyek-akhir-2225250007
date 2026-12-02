@@ -63,6 +63,10 @@ npm run dev              # buka di browser: http://localhost:5173 (gunakan mode 
 npm run test             # tes unit + validasi konten (Vitest)
 npm run lint             # pemeriksaan tipe TypeScript/Svelte
 npm run test:e2e         # build + tes alur aplikasi di Chrome (Playwright, layar seukuran ponsel)
+npm run ai-server        # server Tutor AI saja (port 8787)
+npm run dev:all          # aplikasi + server Tutor AI sekaligus
+npm run dev:hp           # sama, dan bisa dibuka dari HP lewat Wi-Fi
+npm run apk              # membuat APK Android
 npm run build            # hasil di dist/ (± 0,9 MB)
 ```
 
@@ -88,6 +92,58 @@ npx cap open android     # Build > Build APK di Android Studio
 | Rapor latihan, tema, 3D/2D, suara/getar, hapus progres; data tersimpan offline (IndexedDB) | Build APK Android |
 
 > **Soal latihan saat ini adalah soal contoh sementara** (`content/items/latihan-sementara.json`, bertanda "sementara" di layar) agar fitur dapat diuji. Sesuai interview ronde 5 no. 6, soal ini diganti soal dari pemilik produk.
+
+## Menggunakan di HP
+
+**Cara 1 — lewat Wi-Fi (cepat, tanpa instal):** HP dan laptop di Wi-Fi yang sama.
+
+```bash
+npm run dev:hp      # menampilkan alamat, mis. http://10.44.19.223:5173
+```
+
+Buka alamat itu di Chrome HP. Jika tidak terbuka, Wi-Fi mungkin memblokir antar-perangkat (umum di Wi-Fi kampus/umum) — pakai hotspot HP atau Cara 2.
+
+**Cara 2 — file APK Android (untuk dibagikan ke siswa):**
+
+```bash
+npm run apk         # menghasilkan apk/PeluangKu-EmpirisTeoretis-debug.apk
+```
+
+Saat pertama kali, skrip menampilkan lisensi Android SDK: baca lalu ketik `y` jika setuju. Kirim APK ke HP (WhatsApp/Drive/USB), buka, izinkan "Instal aplikasi tidak dikenal". APK berjalan offline (materi, simulasi, latihan, musik, karakter). Tutor AI di APK butuh server tutor yang di-deploy (lihat bagian Tutor AI, `VITE_AI_URL`). APK debug cocok untuk uji coba; untuk rilis resmi buat APK bertanda tangan (keystore) dan simpan keystore baik-baik.
+
+## Tutor AI (Gemini) — cara memasang API Key
+
+Tutor AI ("Kak Tutor") menjawab pertanyaan siswa tentang peluang empiris & teoretis lewat **Gemini API** (Google AI Studio).
+**API Key tidak pernah ditaruh di aplikasi/APK.** Aplikasi memanggil server kecil `server/ai-server.mjs`; hanya server itu yang memegang key.
+
+```
+Aplikasi (browser / APK) ──POST /api/tutor──► server/ai-server.mjs ──► Gemini API
+                                               (GEMINI_API_KEY di server/.env)
+```
+
+1. Buat API Key di https://aistudio.google.com/apikey.
+2. Salin `server/.env.example` menjadi `server/.env`, lalu isi `GEMINI_API_KEY=...` (file ini tidak ikut di-commit).
+3. Jalankan aplikasi + server tutor sekaligus: `npm run dev:all`, lalu buka http://localhost:5173 (PIN: lihat pemilik aplikasi).
+4. Cek server: buka http://localhost:8787/api/health → harus `"configured": true`.
+5. Uji di aplikasi: tekan tombol **Tutor** di kanan atas → ketik pertanyaan. Di soal latihan, pilih "Beri aku petunjuk…".
+
+Model bawaan `gemini-2.5-flash`; jika tidak tersedia di akun Anda, ganti `GEMINI_MODEL` di `server/.env` dengan nama model yang tercantum di AI Studio.
+
+**Penanganan error** (pesan ramah untuk siswa): offline, server tak terjangkau, waktu habis (30 dtk), kuota Gemini habis (429), terlalu banyak pertanyaan per menit, API Key salah/belum diatur, model tidak ada, jawaban diblokir. Fitur lain (materi, simulasi, latihan) tetap jalan tanpa internet.
+
+**Keamanan server:** key hanya dikirim ke Google lewat header, tidak pernah dikembalikan ke aplikasi; batas 800 karakter/pesan & 12 pesan riwayat; maks. 15 pertanyaan/menit per perangkat; hanya asal (origin) di `ALLOWED_ORIGINS` yang dilayani; isi pertanyaan siswa tidak dicatat di log.
+
+**Untuk APK Android:** server tutor harus di-*deploy* ke hosting HTTPS (mis. Google Cloud Run, Render, Railway) dengan environment `GEMINI_API_KEY` dan `ALLOWED_ORIGINS=https://localhost,capacitor://localhost`. Lalu build aplikasi dengan `VITE_AI_URL=https://alamat-server-anda/api` (lihat `.env.example`). Tutor AI adalah satu-satunya fitur yang butuh internet, sehingga APK memerlukan izin INTERNET (mengubah keputusan "offline penuh" di architecture.md §8).
+
+**Saat pretest/posttest**, matikan Tutor AI di menu **Saya → Tutor AI** agar tes dikerjakan mandiri (instruksi tutor juga menolak memberi jawaban tes).
+
+## Layar kunci (PIN)
+
+Aplikasi terkunci setiap kali dibuka. PIN disimpan sebagai hash SHA-256 (bukan teks biasa) di `src/app/lock.ts`. Ini kunci ringan untuk mencegah orang lain membuka aplikasi, bukan enkripsi data. Cara mengganti PIN ada di komentar file tersebut. Setelah 5 kali salah, harus menunggu 30 detik.
+
+## Aset milik pemilik (musik, logo, karakter)
+
+Taruh di `public/audio/musik-latar.mp3` dan `public/ilustrasi/` (`logo.*`, `karakter-1..20.*`). Karakter boleh **gambar (png/jpg/webp) atau video pendek (mp4/webm)**; video diputar tanpa suara dan berulang. Karakter 2 tampil di Lab Simulasi, karakter 3 di Profil. Aset ini tidak di-commit ke Git; pastikan Anda berhak memakai dan menyebarkannya.
 
 ## Struktur Rencana
 

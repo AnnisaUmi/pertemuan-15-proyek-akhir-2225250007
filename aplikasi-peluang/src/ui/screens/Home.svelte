@@ -4,6 +4,11 @@
   import { go } from '../../app/state.svelte';
   import Icon, { type IconName } from '../components/Icon.svelte';
   import HeroScene from '../illustrations/HeroScene.svelte';
+  import CustomArt from '../illustrations/CustomArt.svelte';
+  import { art } from '../../app/custom-art.svelte';
+  import AppLogo from '../components/AppLogo.svelte';
+  import MusicButton from '../components/MusicButton.svelte';
+  import TutorButton from '../components/TutorButton.svelte';
 
   const MOD_ICON: Record<string, IconName> = { empiris: 'coin', teoretis: 'dice', keduanya: 'scale' };
 
@@ -27,23 +32,24 @@
 </script>
 
 <header class="hero">
-  <div class="hero-in">
+  <div class="corner"><TutorButton /><MusicButton /><AppLogo size={44} /></div>
+  <div class="hero-in" class:stack={art.chars.length > 4}>
     <div class="hero-text">
       <p class="hello">Halo! Ayo belajar</p>
       <h1>PeluangKu <span>EmpirisTeoretis</span></h1>
       <p class="tagline">Peluang empiris &amp; teoretis, langkah demi langkah.</p>
     </div>
-    <div class="hero-pic"><HeroScene /></div>
+    <div class="hero-pic">{#if art.chars.length || art.group}<CustomArt />{:else if art.checked}<HeroScene />{/if}</div>
   </div>
 </header>
 
 <main class="wrap">
   <h2>Peta Belajar</h2>
   <ol class="modules">
-    {#each lessons as l (l.id)}
+    {#each lessons as l, i (l.id)}
       {@const p = prog[l.id]}
       {@const sc = scoreOf(l.id)}
-      <li class="card mod" data-testid="modul-{l.moduleId}">
+      <li class="card mod rise" style="animation-delay: {i * 90}ms" data-testid="modul-{l.moduleId}">
         <div class="num" class:empiris={l.kind === 'empiris'} class:teoretis={l.kind === 'teoretis'}>
           <Icon name={MOD_ICON[l.kind] ?? 'book'} size={22} />
           <span class="ord">{l.order}</span>
@@ -67,7 +73,7 @@
     {/each}
   </ol>
 
-  <button type="button" class="card lab" onclick={() => go({ name: 'lab' })} data-testid="ke-lab">
+  <button type="button" class="card lab rise" style="animation-delay: 300ms" onclick={() => go({ name: 'lab' })} data-testid="ke-lab">
     <span class="lab-ic"><Icon name="flask" size={26} /></span>
     <span class="lab-tx">
       <strong>Lab Simulasi</strong>
@@ -78,14 +84,19 @@
 
 <style>
   /* var(--text): gelap di tema terang, terang di tema gelap → kontras ≥ 4,5:1 di kedua tema */
-  .hero { background: linear-gradient(135deg, var(--rose), var(--serenity)); padding: 20px 16px 14px; color: var(--text); }
+  .hero { position: relative; background: var(--hero); padding: 20px 16px 14px; color: var(--hero-ink); }
   /* teks di kiri, ilustrasi di kanan; ilustrasi tidak pernah menimpa teks */
   .hero-in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 8px; }
+  /* baris pojok kanan atas: tombol musik + logo, di atas teks & ilustrasi (tidak menimpa) */
+  .corner { max-width: 640px; margin: 0 auto 6px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
   .hello { margin: 0; font-weight: 700; opacity: 0.85; }
   h1 { margin: 2px 0 0; font-size: clamp(22px, 6vw, 30px); line-height: 1.15; }
   h1 span { display: block; font-size: clamp(15px, 4.4vw, 20px); font-weight: 700; }
   .tagline { margin: 6px 0 0; font-size: 14px; opacity: 0.85; }
   .hero-pic { min-width: 0; }
+  /* banyak karakter (mis. 13): deretan karakter di bawah teks, lebar penuh, agar cukup besar */
+  .hero-in.stack { grid-template-columns: 1fr; gap: 10px; }
+  .hero-in.stack .hero-pic { max-width: none; justify-self: stretch; margin-top: 22px; }
   @media (max-width: 340px) {
     .hero-in { grid-template-columns: 1fr; }
     .hero-pic { max-width: 230px; justify-self: center; }
@@ -102,7 +113,7 @@
   h3 { margin: 0; font-size: 19px; }
   .body p { margin: 0; }
   .bar { width: 100%; height: 8px; border-radius: 4px; background: var(--surface-alt); overflow: hidden; }
-  .bar span { display: block; height: 100%; background: var(--serenity); }
+  .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary), var(--serenity)); }
   .meta { font-size: 14px; color: var(--text-muted); }
   .lab { display: flex; gap: 14px; align-items: center; text-align: left; border: 2px dashed var(--serenity); }
   .lab-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--serenity) 30%, var(--surface)); color: var(--primary); }

@@ -11,6 +11,8 @@
   import { rich } from '../util/rich';
   import FractionInput from './FractionInput.svelte';
   import Icon from './Icon.svelte';
+  import ReactionArt from '../illustrations/ReactionArt.svelte';
+  import { art } from '../../app/custom-art.svelte';
 
   let { item, onresult }: { item: Item; onresult?: (r: ItemResult) => void } = $props();
 
@@ -121,6 +123,9 @@
     <div class="fb {verdict.kind}" role="status" aria-live="polite" data-testid="feedback">
       {#if verdict.kind === 'benar'}<span aria-hidden="true">✓</span>{:else}<span aria-hidden="true">!</span>{/if}
       <span>{verdict.feedback}</span>
+      {#if verdict.kind !== 'format' && art.checked && !(art.chars.length || art.group)}
+        {#key attempts}<ReactionArt kind={verdict.kind === 'benar' ? 'benar' : 'periksa'} />{/key}
+      {/if}
     </div>
   {/if}
 
@@ -171,7 +176,7 @@
   .opt.sel { border-color: var(--primary); }
   .opt .key { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-alt); display: grid; place-items: center; font-weight: 800; }
   .opt.sel .key { background: var(--primary); color: var(--on-primary); }
-  .fb { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; font-weight: 600; }
+  .fb { display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; font-weight: 600; }
   .fb > span:first-child { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--surface); font-weight: 800; }
   .fb.benar { background: color-mix(in srgb, var(--benar) 12%, var(--surface)); color: var(--benar); }
   .fb.benar > span:first-child { background: var(--benar); }
