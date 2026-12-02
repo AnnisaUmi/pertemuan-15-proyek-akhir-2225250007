@@ -136,6 +136,32 @@ describe('server tutor → Gemini (tiruan)', () => {
   });
 });
 
+describe('API Key dari server/.env tanpa restart', () => {
+  it('key yang disimpan belakangan langsung dipakai', async () => {
+    const { writeFileSync, rmSync } = await import('node:fs');
+    const envFile = 'server/.env.uji-hot';
+    writeFileSync(envFile, 'GEMINI_API_KEY=\n');
+    const base = `http://127.0.0.1:${(upstream.address() as AddressInfo).port}`;
+    const saved = process.env.GEMINI_API_KEY;
+    delete process.env.GEMINI_API_KEY;
+    const s = createTutorServer({ base, envFile, perMinute: 1000, origins: ['http://localhost:5173'] });
+    servers.push(s);
+    const url = await listen(s);
+    try {
+      mode = 'ok';
+      expect((await ask(url, q)).status).toBe(503); // belum ada key
+      writeFileSync(envFile, 'GEMINI_API_KEY=AIza-BARU-456\n');
+      const r = await ask(url, q);
+      expect(r.status).toBe(200); // langsung aktif
+      expect(lastUpstream!.key).toBe('AIza-BARU-456');
+      expect((await (await fetch(`${url}/api/health`)).json()).configured).toBe(true);
+    } finally {
+      rmSync(envFile, { force: true });
+      if (saved !== undefined) process.env.GEMINI_API_KEY = saved;
+    }
+  });
+});
+
 describe('klien askTutor (aplikasi)', () => {
   it('meneruskan kode error server dan menangani jaringan putus', async () => {
     mode = 'quota';

@@ -30,7 +30,7 @@ export default defineConfig({
       url: 'http://localhost:8787/api/health',
       reuseExistingServer: true,
       timeout: 30_000,
-      env: { GEMINI_API_KEY: '', PORT: '8787' },
+      env: { GEMINI_API_KEY: '', TUTOR_NO_ENV_FILE: '1', PORT: '8787' },
     },
   ],
 });

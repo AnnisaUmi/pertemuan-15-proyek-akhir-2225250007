@@ -183,11 +183,42 @@ export async function callGemini({ apiKey, model, base, timeoutMs, system, messa
   return text;
 }
 
+/* ---------------- API Key dari server/.env (tanpa restart) ---------------- */
+
+const ENV_FILE = path.join(HERE, '.env');
+
+/** Baca GEMINI_API_KEY (dan GEMINI_MODEL) dari server/.env. Dipakai selama key belum terpasang,
+    sehingga key yang baru disimpan langsung aktif tanpa menyalakan ulang server. */
+export function readEnvFile(file = ENV_FILE) {
+  try {
+    const out = {};
+    for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const m = /^\s*(GEMINI_API_KEY|GEMINI_MODEL)\s*=\s*(.*?)\s*$/.exec(line);
+      if (m) out[m[1]] = m[2].replace(/^["']|["']$/g, '');
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 /* ---------------- server HTTP ---------------- */
 
 export function createTutorServer(opts = {}) {
-  const apiKey = opts.apiKey ?? process.env.GEMINI_API_KEY ?? '';
-  const model = opts.model ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
+  let apiKey = opts.apiKey ?? process.env.GEMINI_API_KEY ?? '';
+  let model = opts.model ?? process.env.GEMINI_MODEL ?? 'gemini-2.5-flash';
+  // Baca ulang server/.env selama key kosong — kecuali key diberikan lewat opsi, atau tes otomatis
+  // sengaja menjalankan server tanpa key (TUTOR_NO_ENV_FILE=1).
+  const watchEnvFile = opts.apiKey === undefined && !process.env.GEMINI_API_KEY && process.env.TUTOR_NO_ENV_FILE !== '1';
+  const refreshKey = () => {
+    if (apiKey || !watchEnvFile) return;
+    const env = readEnvFile(opts.envFile);
+    if (env.GEMINI_API_KEY) {
+      apiKey = env.GEMINI_API_KEY;
+      if (env.GEMINI_MODEL && opts.model === undefined) model = env.GEMINI_MODEL;
+      console.log(`[tutor] API Key dari server/.env terpasang (model: ${model}). Tutor AI aktif.`);
+    }
+  };
   const base = (opts.base ?? process.env.GEMINI_API_BASE ?? 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
   const timeoutMs = opts.timeoutMs ?? 20_000;
   const perMinute = opts.perMinute ?? LIMITS.perMinute;
@@ -223,6 +254,7 @@ export function createTutorServer(opts = {}) {
     if (origin && !origins.has(origin)) return send(res, 403, { code: 'ORIGIN', error: 'Asal aplikasi tidak diizinkan.' });
     if (req.method === 'OPTIONS') return send(res, 204, {}, origin);
 
+    refreshKey();
     if (req.method === 'GET' && url.pathname === '/api/health') {
       return send(res, 200, { ok: true, configured: Boolean(apiKey), model }, origin);
     }
