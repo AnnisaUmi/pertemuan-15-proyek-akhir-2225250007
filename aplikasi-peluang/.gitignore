@@ -25,3 +25,7 @@ public/ilustrasi/*
 server/.env
 server/.env.*
 !server/.env.example
+
+# hasil build APK (berisi aset pihak ketiga; bagikan langsung, jangan di-commit)
+apk/
+*.apk

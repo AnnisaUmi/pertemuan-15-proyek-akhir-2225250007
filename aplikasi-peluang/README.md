@@ -65,6 +65,8 @@ npm run lint             # pemeriksaan tipe TypeScript/Svelte
 npm run test:e2e         # build + tes alur aplikasi di Chrome (Playwright, layar seukuran ponsel)
 npm run ai-server        # server Tutor AI saja (port 8787)
 npm run dev:all          # aplikasi + server Tutor AI sekaligus
+npm run dev:hp           # sama, dan bisa dibuka dari HP lewat Wi-Fi
+npm run apk              # membuat APK Android
 npm run build            # hasil di dist/ (± 0,9 MB)
 ```
 
@@ -90,6 +92,24 @@ npx cap open android     # Build > Build APK di Android Studio
 | Rapor latihan, tema, 3D/2D, suara/getar, hapus progres; data tersimpan offline (IndexedDB) | Build APK Android |
 
 > **Soal latihan saat ini adalah soal contoh sementara** (`content/items/latihan-sementara.json`, bertanda "sementara" di layar) agar fitur dapat diuji. Sesuai interview ronde 5 no. 6, soal ini diganti soal dari pemilik produk.
+
+## Menggunakan di HP
+
+**Cara 1 — lewat Wi-Fi (cepat, tanpa instal):** HP dan laptop di Wi-Fi yang sama.
+
+```bash
+npm run dev:hp      # menampilkan alamat, mis. http://10.44.19.223:5173
+```
+
+Buka alamat itu di Chrome HP. Jika tidak terbuka, Wi-Fi mungkin memblokir antar-perangkat (umum di Wi-Fi kampus/umum) — pakai hotspot HP atau Cara 2.
+
+**Cara 2 — file APK Android (untuk dibagikan ke siswa):**
+
+```bash
+npm run apk         # menghasilkan apk/PeluangKu-EmpirisTeoretis-debug.apk
+```
+
+Saat pertama kali, skrip menampilkan lisensi Android SDK: baca lalu ketik `y` jika setuju. Kirim APK ke HP (WhatsApp/Drive/USB), buka, izinkan "Instal aplikasi tidak dikenal". APK berjalan offline (materi, simulasi, latihan, musik, karakter). Tutor AI di APK butuh server tutor yang di-deploy (lihat bagian Tutor AI, `VITE_AI_URL`). APK debug cocok untuk uji coba; untuk rilis resmi buat APK bertanda tangan (keystore) dan simpan keystore baik-baik.
 
 ## Tutor AI (Gemini) — cara memasang API Key
 

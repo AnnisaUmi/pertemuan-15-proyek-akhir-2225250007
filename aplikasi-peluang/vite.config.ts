@@ -3,7 +3,17 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 // Server tutor AI (server/ai-server.mjs) memegang API Key; frontend hanya memanggil /api.
 // Saat pengembangan, Vite meneruskan /api ke server tutor di localhost:8787.
-const aiProxy = { '/api': { target: 'http://localhost:8787', changeOrigin: false } };
+// Permintaan lewat proxy ini selalu berasal dari aplikasi sendiri (juga saat dibuka dari HP lewat Wi-Fi),
+// jadi header Origin diseragamkan agar diterima daftar izin server tutor.
+const aiProxy = {
+  '/api': {
+    target: 'http://localhost:8787',
+    changeOrigin: false,
+    configure: (proxy: { on: (ev: 'proxyReq', fn: (req: { setHeader: (k: string, v: string) => void }) => void) => void }) => {
+      proxy.on('proxyReq', (req) => req.setHeader('origin', 'http://localhost:5173'));
+    },
+  },
+};
 
 /** Izinkan aplikasi menghubungi server tutor (CSP connect-src). Alamat diambil dari VITE_AI_URL. */
 function aiCsp(aiUrl: string): Plugin {
