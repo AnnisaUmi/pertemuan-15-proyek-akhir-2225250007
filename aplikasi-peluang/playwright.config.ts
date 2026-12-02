@@ -17,10 +17,20 @@ export default defineConfig({
     locale: 'id-ID',
     screenshot: 'only-on-failure',
   },
-  webServer: {
-    command: 'npx vite preview --port 4173 --strictPort',
-    url: 'http://localhost:4173',
-    reuseExistingServer: true,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: 'npx vite preview --port 4173 --strictPort',
+      url: 'http://localhost:4173',
+      reuseExistingServer: true,
+      timeout: 60_000,
+    },
+    {
+      // server tutor asli, sengaja TANPA API Key saat tes otomatis (tidak memanggil Gemini)
+      command: 'node server/ai-server.mjs',
+      url: 'http://localhost:8787/api/health',
+      reuseExistingServer: true,
+      timeout: 30_000,
+      env: { GEMINI_API_KEY: '', PORT: '8787' },
+    },
+  ],
 });

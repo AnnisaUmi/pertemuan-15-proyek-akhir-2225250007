@@ -9,6 +9,8 @@
    */
   type Hair = 'curtain' | 'swept' | 'fluffy';
   type Prop = 'dice' | 'coin' | 'notebook' | 'none' | 'wave';
+  /** Gerakan karakter (masing-masing terpisah). Berhenti jika animasi dimatikan / reduced-motion. */
+  type Motion = 'bob' | 'sway' | 'hop' | 'nod' | 'none';
 
   let {
     x = 0,
@@ -20,6 +22,8 @@
     prop = 'none' as Prop,
     wink = false,
     flip = false,
+    motion = 'bob' as Motion,
+    delay = 0,
   }: {
     x?: number;
     y?: number;
@@ -30,6 +34,8 @@
     prop?: Prop;
     wink?: boolean;
     flip?: boolean;
+    motion?: Motion;
+    delay?: number;
   } = $props();
 
   const SKIN = '#fde4d4';
@@ -47,7 +53,8 @@
 
 <g transform="translate({x} {y}) scale({flip ? -scale : scale} {scale}) translate({flip ? -120 : 0} 0)">
   <!-- bayangan -->
-  <ellipse cx="60" cy="158" rx="38" ry="4" fill={INK} opacity="0.08" />
+  <ellipse class="shadow {motion}" style="animation-delay: {delay}s" cx="60" cy="158" rx="38" ry="4" fill={INK} opacity="0.08" />
+  <g class="anim {motion}" style="animation-delay: {delay}s">
   <!-- hoodie -->
   <path d="M20 160 C20 124 37 106 60 106 C83 106 100 124 100 160 Z" fill={outfit} />
   <path d="M42 108 Q60 126 78 108" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.7" />
@@ -65,7 +72,8 @@
   <!-- poni -->
   <path d={HAIR[hair]} fill={hairColor} />
   <path d="M40 30 Q52 24 62 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.45" />
-  <!-- mata -->
+  <!-- mata (berkedip) -->
+  <g class="eyes" style="animation-delay: {delay * 1.7 + 0.8}s">
   <ellipse cx="47" cy="70" rx="4" ry="5" fill={INK} />
   <circle cx="48.4" cy="68" r="1.5" fill="#fff" />
   {#if wink}
@@ -74,6 +82,7 @@
     <ellipse cx="73" cy="70" rx="4" ry="5" fill={INK} />
     <circle cx="74.4" cy="68" r="1.5" fill="#fff" />
   {/if}
+  </g>
   <!-- pipi + senyum -->
   <ellipse cx="39" cy="80" rx="6" ry="3.5" fill="#f4a3b5" opacity="0.55" />
   <ellipse cx="81" cy="80" rx="6" ry="3.5" fill="#f4a3b5" opacity="0.55" />
@@ -97,7 +106,43 @@
     <path d="M64 124v8M67 124v8M70 124v8M73 124v8M62 130l13-4" stroke={INK} stroke-width="1.6" stroke-linecap="round" />
     <circle cx="40" cy="146" r="6.5" fill={SKIN} /><circle cx="80" cy="146" r="6.5" fill={SKIN} />
   {:else if prop === 'wave'}
+    <g class="wave-arm" style="animation-delay: {delay}s">
     <path d="M92 118 Q104 100 108 86" stroke={outfit} stroke-width="13" stroke-linecap="round" fill="none" />
     <circle cx="109" cy="82" r="7.5" fill={SKIN} />
+    </g>
   {/if}
+  </g>
 </g>
+
+<style>
+  /* Animasi per karakter. Mati jika html[data-motion='off'] atau prefers-reduced-motion. */
+  .anim, .eyes, .wave-arm, .shadow { transform-box: fill-box; }
+  .anim { transform-origin: 50% 100%; }
+  .anim.bob { animation: bob 2.4s ease-in-out infinite; }
+  .anim.sway { animation: sway 3s ease-in-out infinite; }
+  .anim.hop { animation: hop 1.8s cubic-bezier(.3, 0, .3, 1) infinite; }
+  .anim.nod { animation: nod 2.8s ease-in-out infinite; }
+  .shadow { transform-origin: 50% 50%; }
+  .shadow.hop { animation: shadow 1.8s cubic-bezier(.3, 0, .3, 1) infinite; }
+  .eyes { transform-origin: 50% 50%; animation: blink 4.2s infinite; }
+  .wave-arm { transform-origin: 0% 100%; animation: wave 1.1s ease-in-out infinite alternate; }
+
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes hop {
+    0%, 55%, 100% { transform: translateY(0) scale(1, 1); }
+    62% { transform: translateY(0) scale(1.04, .95); }
+    75% { transform: translateY(-14px) scale(.98, 1.03); }
+    88% { transform: translateY(0) scale(1.03, .97); }
+  }
+  @keyframes shadow { 0%, 55%, 100% { transform: scale(1); } 75% { transform: scale(.7); } }
+  @keyframes nod { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg) translateY(-2px); } 60% { transform: rotate(3deg); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+  @keyframes wave { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+
+  :global(html[data-motion='off']) .anim, :global(html[data-motion='off']) .eyes,
+  :global(html[data-motion='off']) .wave-arm, :global(html[data-motion='off']) .shadow { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .anim, .eyes, .wave-arm, .shadow { animation: none; }
+  }
+</style>

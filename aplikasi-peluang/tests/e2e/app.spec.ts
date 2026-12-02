@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { unlockContext } from './fixtures';
 
 // Satu halaman dipakai bersama agar IndexedDB (progres, skor, pengaturan) terbawa antar-tes,
 // seperti siswa yang memakai aplikasi yang sama berulang kali.
@@ -43,6 +44,7 @@ test.beforeAll(async ({ browser }) => {
     hasTouch: true,
     locale: 'id-ID',
   });
+  await unlockContext(context);
   page = await context.newPage();
   errors = watchErrors(page);
 });

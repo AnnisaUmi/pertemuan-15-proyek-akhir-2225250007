@@ -11,7 +11,9 @@
     "lint": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "test": "vitest run",
     "test:e2e": "vite build && playwright test",
-    "validate:content": "vitest run tests/unit/content.test.ts"
+    "validate:content": "vitest run tests/unit/content.test.ts",
+    "ai-server": "node --env-file-if-exists=server/.env server/ai-server.mjs",
+    "dev:all": "node scripts/dev-all.mjs"
   },
   "dependencies": {
     "@fontsource/nunito": "5.3.0",

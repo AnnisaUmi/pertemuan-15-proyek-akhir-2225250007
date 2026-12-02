@@ -39,6 +39,7 @@ export function applyTheme(): void {
   media ??= window.matchMedia('(prefers-color-scheme: dark)');
   const dark = app.settings.theme === 'dark' || (app.settings.theme === 'system' && media.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.motion = app.settings.motion ? 'on' : 'off';
 }
 if (typeof window !== 'undefined') {
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);

@@ -4,6 +4,8 @@
    * bisa Kembali dan Ulangi. Langkah "Cara" muncul satu per satu (FR-04).
    */
   import { getItem, getLesson, itemsOfLesson } from '../../data/content-loader';
+  import { onDestroy } from 'svelte';
+  import { tutorCtx } from '../../app/tutor.svelte';
   import { lessonProgress, markSeen } from '../../app/progress';
   import { go } from '../../app/state.svelte';
   import type { ItemResult, Phase } from '../../app/types';
@@ -12,6 +14,10 @@
   import Visual from '../components/Visual.svelte';
   import Icon from '../components/Icon.svelte';
   import CelebrateArt from '../illustrations/CelebrateArt.svelte';
+  import CustomArt from '../illustrations/CustomArt.svelte';
+  import { art } from '../../app/custom-art.svelte';
+  import AppLogo from '../components/AppLogo.svelte';
+  import TutorButton from '../components/TutorButton.svelte';
 
   let { lessonId }: { lessonId: string } = $props();
   // svelte-ignore state_referenced_locally (komponen dipasang ulang dengan {#key} saat props berubah)
@@ -33,6 +39,17 @@
 
   const seg = $derived(lesson.segments[index]!);
   const item = $derived(seg.itemId ? getItem(seg.itemId) : undefined);
+
+  // konteks untuk Tutor AI: pelajaran yang dibuka + soal latihan yang sedang dikerjakan
+  $effect(() => {
+    tutorCtx.screen = 'Pelajaran';
+    tutorCtx.lesson = lesson.title;
+    tutorCtx.item = item ? item.stem : '';
+  });
+  onDestroy(() => {
+    tutorCtx.lesson = '';
+    tutorCtx.item = '';
+  });
   const canNext = $derived(
     seg.phase === 'latihan' ? !!results[seg.itemId!] : seg.phase === 'cara' && seg.steps ? revealed >= seg.steps.length : true,
   );
@@ -70,6 +87,7 @@
       <span class="tag {lesson.kind}">{lesson.kind === 'keduanya' ? 'Empiris & Teoretis' : `Peluang ${lesson.kind}`}</span>
       <h1>{lesson.title}</h1>
     </div>
+    <span class="logo-r"><TutorButton /><AppLogo size={36} /></span>
   </header>
 
   {#if !loaded}
@@ -77,7 +95,7 @@
   {:else if finished}
     <main class="pad" data-testid="ringkasan">
       <div class="card done">
-        <CelebrateArt />
+        {#if art.chars.length || art.group}<CustomArt compact />{:else if art.checked}<CelebrateArt />{/if}
         <h2>Pelajaran selesai!</h2>
         <p>Skor latihanmu: <strong class="big" data-testid="skor-total">{total}</strong> dari {allItems.length * 3}</p>
         <ul class="res">
@@ -147,6 +165,7 @@
 <style>
   .lesson { max-width: 640px; margin: 0 auto; padding-bottom: 96px; }
   .top { display: flex; gap: 10px; align-items: center; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+  .logo-r { margin-left: auto; display: flex; align-items: center; gap: 6px; }
   .back { flex: none; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--surface-alt); display: grid; place-items: center; }
   h1 { margin: 2px 0 0; font-size: 19px; }
   .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 12px 16px 0; }
@@ -159,7 +178,7 @@
   .body :global(p) { margin: 0 0 8px; font-size: 18px; }
   .steps { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; counter-reset: s; }
   .steps li { counter-increment: s; display: flex; gap: 10px; background: var(--surface); box-shadow: var(--shadow); border-radius: 12px; padding: 10px 12px; }
-  .steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--serenity); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
   .steps :global(p) { margin: 0; }
   .nav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); z-index: 10; max-width: 640px; margin: 0 auto; }
   .nav .btn { padding: 0 8px; gap: 6px; }

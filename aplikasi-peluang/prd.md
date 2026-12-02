@@ -347,6 +347,24 @@ Agar posttest tidak dikerjakan sebelum materi selesai, posttest terkunci dengan 
 |---------------------------|-----------|
 | Ilustrasi edukatif kartun pastel: pada simulasi, siswa belajar di beranda, ikon di menu dan tombol, "dengan gaya grup K-pop Seventeen", SVG lokal | Karakter siswa **orisinal** bergaya idol K-pop (bukan member asli, tanpa nama/logo/atribut grup) dan ikon SVG lokal. Ilustrasi dibatasi di beranda, layar pembuka, panggung simulasi, dan layar selesai agar tidak menambah extraneous load (design.md §2.3). |
 
+### 11.6c Permintaan tampilan dan musik (29 Nov 2026)
+
+| Permintaan pemilik produk | Penerapan |
+|---------------------------|-----------|
+| Tambah lagu dari tautan YouTube, bisa dinyalakan/dimatikan | Fitur **Musik latar** (bawaan mati, tombol di pojok kanan atas + menu Saya). Lagu dari YouTube **tidak** diunduh atau disertakan (hak cipta, aturan YouTube, aplikasi offline). Aplikasi memutar file milik pemilik di `public/audio/musik-latar.mp3`. Mengubah FR-10: musik kini opsional. |
+| Tema hitam-merah-biru seperti api membara | Token warna baru (design.md §2.1), kontras AA dihitung ulang. Menggantikan soft color pink-biru (ronde 2 & 4). |
+| Animasi karakter dari gambar resmi Seventeen, terpisah per karakter dan bergerak | Gambar resmi (© PLEDIS/HYBE IM) **tidak** dipakai. Karakter **orisinal** aplikasi dianimasikan terpisah (lompat, goyang, angguk, kedip, lambai) dengan sakelar **Animasi karakter**. Di panggung simulasi, karakter hanya melompat sekali setiap lemparan. |
+| Logo Seventeen di pojok kanan atas | Logo merek **tidak** dipakai. Logo orisinal PeluangKu (dadu + nyala api) dipasang di pojok kanan atas setiap layar. |
+
+### 11.6d Permintaan 2 Des 2026: Tutor AI, PIN, tema, aset
+
+| Permintaan pemilik produk | Penerapan |
+|---------------------------|-----------|
+| Integrasi Gemini API sebagai tutor matematika, API Key aman | Server perantara `server/ai-server.mjs` memegang key (tidak di frontend/APK). Panel "Kak Tutor" (tombol **Tutor** di header) dengan konteks pelajaran/soal, petunjuk bertahap, bahasa Indonesia, penanganan error. Bisa dimatikan di menu Saya. **Mengubah NFR-01**: Tutor AI butuh internet; fitur lain tetap offline. |
+| Lockscreen PIN di awal | Layar kunci setiap aplikasi dibuka; PIN disimpan sebagai hash; jeda 30 dtk setelah 5 kali salah. |
+| Tema biru langit-putih | Token warna baru (design.md §2.1), kontras AA dihitung ulang. |
+| Musik, logo, karakter baru (karakter berupa video mp4) | Dukungan video ditambahkan; karakter 2 di Lab, karakter 5 di Profil. |
+
 ### 11.7 Masih terbuka
 
 1. Dokumen soal pilihan ganda pretest/posttest dari pemilik produk (ronde 5 no. 4).

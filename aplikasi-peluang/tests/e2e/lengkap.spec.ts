@@ -3,6 +3,7 @@
  * isian desimal/persen, navigasi, lemparan besar, dan layar sempit.
  */
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { unlockContext } from './fixtures';
 import { readFileSync } from 'node:fs';
 
 const bank = JSON.parse(readFileSync('content/items/latihan-sementara.json', 'utf8')).items as {
@@ -25,6 +26,7 @@ test.beforeAll(async ({ browser }) => {
     isMobile: true,
     hasTouch: true,
   });
+  await unlockContext(context);
   page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && !m.text().startsWith('Failed to load') && errors.push(m.text()));
